@@ -73,3 +73,28 @@ body{background:#f7eeeb}
 .primary-btn{background:linear-gradient(100deg,#b94f5e,#d9757e);box-shadow:0 7px 14px #c45d6826}
 .soft-notice{background:#fff8ef;border-color:#f5e9d6;color:#977344}
 @media(max-width:390px){.brand-card-copy b{font-size:10px}.brand-card-copy>span{font-size:7px}.brand-photo{height:65px}.hero h1{font-size:24px}}
+
+/* AuraaStore: blue identity and professional mobile-first home */
+:root{--auraa-blue:#1769d2;--auraa-deep:#123d73;--auraa-sky:#eaf4ff}
+body{background:#edf4fc}.app-shell{background:#fff;max-width:520px}
+.brand-icon{background:linear-gradient(135deg,#1458b8,#2998f2);box-shadow:0 6px 15px #1769d22b}
+.brand-lockup b span{color:#2588ed}.location-pill{background:#f3f8ff;border-color:#dceafa;color:#286db7}
+.hero{background:linear-gradient(130deg,#eaf4ff 0%,#d8eaff 62%,#c6e2ff 100%);border:1px solid #d3e6fb;color:#173f70;box-shadow:0 12px 28px #1b6dc014;min-height:240px}
+.hero:after{border-color:#73b5f333;box-shadow:0 0 0 22px #4e9fe90c,0 0 0 44px #4e9fe908}
+.eyebrow{background:#fff;color:#276db8;border-color:#d6e8fb}.live-dot{background:#20b985;box-shadow:0 0 0 4px #20b9851c}
+.hero-spark{color:#3188d9}.hero h1{color:#173f70;font-size:29px}.hero h1 em{color:#1678df}.hero p{color:#587da5}
+.hero-question{font:800 16px 'Plus Jakarta Sans';color:#1d5794;margin:7px 0 0;position:relative;z-index:1}
+.hero-mini{background:#ffffffd9;border-color:#d6e8fb;color:#245a8e}.hero-mini small{color:#7392b3}
+.kicker{color:#4386c7}.section-heading h2,.checkout-card h2{color:#193f6c}
+.brand-card.active{border-color:#287fe0;box-shadow:0 0 0 3px #287fe01b,0 8px 20px #1b5a9910}
+.region-pills button.chosen,.category-row button.chosen,.brand-toggle button.chosen{background:#176ed5;border-color:#176ed5;box-shadow:0 4px 10px #176ed52c}
+.select-outlet{background:#edf5ff;color:#176ed5}.menu-bottom button{background:#176ed5}.menu-bottom b{color:#176ed5}
+.bottom-promo{background:linear-gradient(115deg,#eaf4ff,#d5eaff);border:1px solid #d6e8fb}.bottom-promo h2{color:#194879}
+.primary-btn{background:linear-gradient(100deg,#155fc4,#278eea);box-shadow:0 7px 14px #1769d226}
+.nav-active,.nav-active small{color:#176ed5!important}.gps-banner{background:#f0f7ff;border-color:#dcecff;color:#397dbf}.gps-banner b{color:#245486}
+.outlet-image,.menu-photo{background:linear-gradient(135deg,#e8f2fd,#d6e8fb)}
+.outlet-image img,.menu-photo img{position:relative;z-index:1}
+.outlet-image:after,.menu-photo:after{position:absolute;inset:0;display:grid;place-items:center;color:#6486aa;font-size:10px;font-weight:700}
+.outlet-image:after{content:"Foto outlet terverifikasi belum tersedia"}
+.menu-photo:after{content:"Foto produk resmi belum tersedia"}
+.channel-button{display:inline-flex;align-items:center;gap:8px;background:#176ed5;color:#fff;border-radius:11px;padding:11px 14px;text-decoration:none;font-size:10px;font-weight:800;box-shadow:0 6px 15px #1769d226}
