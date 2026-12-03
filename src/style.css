@@ -261,3 +261,74 @@ body{background:#edf3fa!important;color:#183653}
 .dark-mode input,.dark-mode select,.dark-mode textarea{background:#172a43!important;color:#e7effb!important;border-color:#2c4667!important}
 
 .outlet-image iframe{width:100%;height:100%;display:block;border:0}
+
+
+/* AuraaStore refresh — soft blue / periwinkle, accessible light + dark themes */
+:root{color-scheme:light;--aura-ink:#243b63;--aura-muted:#7186a5;--aura-blue:#4b8fe8;--aura-blue-deep:#326fca;--aura-sky:#eaf4ff;--aura-lilac:#eef0ff}
+body{background:#f2f6ff!important;color:#243b63}
+.app-shell{background:linear-gradient(180deg,#f8fbff 0%,#f3f6ff 100%)!important;color:#243b63}
+.topbar{background:rgba(255,255,255,.96)!important;backdrop-filter:blur(14px);border-bottom-color:#e4ecfb!important}
+.brand-icon{background:linear-gradient(145deg,#477fe0,#76b9f7)!important;box-shadow:0 9px 22px #477fe033!important}
+.brand-lockup b span{color:#6d91e8!important}
+.theme-toggle{background:#edf4ff!important;border-color:#d9e7fb!important;color:#477bd0!important}
+.hero{background:linear-gradient(135deg,#477fe0 0%,#679fe9 55%,#8bc8f4 100%)!important;box-shadow:0 18px 38px #477fe02a!important}
+.hero h1 em{color:#e5f3ff!important}
+.section,.outlet-card,.menu-card,.brand-card,.checkout-card,.cart-panel,.workflow-step,.bottom-promo{border-color:#e3eafb!important;box-shadow:0 9px 26px #315b9710}
+.kicker,.menu-info>small,.outlet-title h3{color:#527db9}
+.primary-btn,.select-outlet.selected,.select-outlet{background:linear-gradient(135deg,#477fe0,#69a9ed)!important;color:#fff!important}
+.region-pills button.chosen,.category-row button.chosen,.brand-toggle button.chosen{background:#e8f0ff!important;border-color:#8eb2ee!important;color:#356dc2!important}
+.selected-outlet-banner{background:linear-gradient(120deg,#eaf3ff,#f0efff)!important;border-color:#dce7fc!important}
+.selected-outlet-banner .catalog-region{color:#6580a8;font-size:9px;font-weight:700}
+.menu-price-note{background:#f0f5ff!important;border-color:#e0e9fb!important;color:#637b9b!important}
+.menu-photo{background:linear-gradient(145deg,#e7f1ff,#e9eaff)!important}
+.menu-card{overflow:hidden}
+.menu-info{color:#263f65}
+.menu-info h3{color:#263f65}
+.menu-info p{color:#7387a4}
+.menu-bottom b{color:#386fc0}
+.fav{background:#ffffffec!important;color:#6488cc!important}
+.outlet-image{background:#e7f0fc!important}
+.outlet-image img{background:#e7f0fc}
+.footer{color:#7085a4}
+.footer-brand .brand-icon{background:linear-gradient(145deg,#477fe0,#76b9f7)!important}
+.intro-screen{background:radial-gradient(circle at 50% 38%,#8bc8f4 0%,#568ee2 44%,#334f9d 100%)!important}
+.brand-card-copy b{color:#fff}
+.searchbox input{color:#263f65}
+.searchbox{background:#fff;border-color:#e0e9f7}
+.bottom-nav{background:rgba(255,255,255,.97)!important;border-top:1px solid #e4ecf8;backdrop-filter:blur(14px)}
+.bottom-nav button{color:#8193ae}
+.bottom-nav button.nav-active{color:#477fe0}
+.custom-modal{background:#fff;color:#263f65}
+.custom-modal h2,.custom-modal label{color:#263f65}
+.custom-modal input{background:#f8faff;color:#263f65;border-color:#dfe8f7}
+.option-group>div button{background:#f3f7ff;color:#5c7294;border-color:#e0e9f7}
+.option-group>div button.chosen{background:#e7f0ff;color:#356fc7;border-color:#8db5ef}
+@media(min-width:700px){.app-shell{max-width:520px;border-left:1px solid #e6edfa;border-right:1px solid #e6edfa}}
+/* Dark mode: all text-bearing surfaces follow the selected theme */
+.dark-mode{background:#101a2b!important;color:#e9f1ff!important}
+.dark-mode .main,.dark-mode .footer{background:#101a2b;color:#e9f1ff}
+.dark-mode .topbar,.dark-mode .section,.dark-mode .outlet-card,.dark-mode .menu-card,.dark-mode .brand-card,.dark-mode .bottom-nav,.dark-mode .cart-panel,.dark-mode .workflow-step,.dark-mode .checkout-card,.dark-mode .custom-modal,.dark-mode .bottom-promo{background:#17253b!important;color:#e9f1ff!important;border-color:#2b405f!important}
+.dark-mode .topbar{background:rgba(20,33,53,.97)!important}
+.dark-mode .brand-lockup,.dark-mode .brand-lockup b,.dark-mode .brand-lockup b span,.dark-mode h1,.dark-mode h2,.dark-mode h3,.dark-mode .outlet-title h3,.dark-mode .menu-info h3,.dark-mode .menu-info,.dark-mode .footer-brand b,.dark-mode .custom-modal h2,.dark-mode .custom-modal label{color:#e9f1ff!important}
+.dark-mode p,.dark-mode small,.dark-mode label,.dark-mode .outlet-title p,.dark-mode .menu-info p,.dark-mode .outlet-note,.dark-mode .footer p,.dark-mode .footer small,.dark-mode .service-tile small{color:#a9bdd8!important}
+.dark-mode .kicker,.dark-mode .menu-info>small,.dark-mode .distance,.dark-mode .text-link,.dark-mode .menu-bottom b{color:#91bcff!important}
+.dark-mode .theme-toggle,.dark-mode .location-pill,.dark-mode .searchbox,.dark-mode .region-pills button,.dark-mode .category-row button,.dark-mode .brand-toggle button,.dark-mode .option-group>div button{background:#203451!important;color:#dceaff!important;border-color:#385475!important}
+.dark-mode .searchbox input,.dark-mode input,.dark-mode select,.dark-mode textarea,.dark-mode .custom-modal input{background:#14233a!important;color:#e9f1ff!important;border-color:#385475!important}
+.dark-mode input::placeholder,.dark-mode textarea::placeholder{color:#8098b8!important}
+.dark-mode .gps-banner,.dark-mode .soft-notice,.dark-mode .selected-outlet-banner,.dark-mode .workflow-step>span,.dark-mode .menu-price-note,.dark-mode .cart-outlet,.dark-mode .checkout-card .total-row{background:#203451!important;border-color:#385475!important;color:#e0edff!important}
+.dark-mode .selected-outlet-banner b,.dark-mode .selected-outlet-banner span,.dark-mode .selected-outlet-banner .catalog-region{color:#dceaff!important}
+.dark-mode .selected-outlet-banner button,.dark-mode .wide-outline,.dark-mode .menu-source-link{background:#203451!important;color:#a9ceff!important;border-color:#385475!important}
+.dark-mode .service-tile{background:#1b2d47!important;border-color:#385475!important}
+.dark-mode .service-tile b{color:#e9f1ff!important}
+.dark-mode .service-tile.active{border-color:#78aef3!important;box-shadow:0 0 0 3px #78aef326!important}
+.dark-mode .menu-info,.dark-mode .outlet-body{background:#17253b!important}
+.dark-mode .menu-card,.dark-mode .outlet-card{box-shadow:0 9px 26px #0002}
+.dark-mode .bottom-nav{box-shadow:0 -8px 28px #0005!important}
+.dark-mode .bottom-nav button{color:#91a8c8}
+.dark-mode .bottom-nav button.nav-active{color:#9bc4ff}
+.dark-mode .option-group>div button.chosen,.dark-mode .region-pills button.chosen,.dark-mode .category-row button.chosen,.dark-mode .brand-toggle button.chosen{background:#2c4b75!important;color:#dceaff!important;border-color:#78aef3!important}
+.dark-mode .theme-toggle{background:#203451!important;color:#ffdf91!important}
+.dark-mode .menu-photo{background:#203451!important}
+.dark-mode .custom-modal .modal-head b{color:#a9ceff}
+.dark-mode .intro-screen{background:radial-gradient(circle at 50% 38%,#507fc7 0%,#273f78 48%,#101a2b 100%)!important}
+.dark-mode .toast{background:#263e5e;color:#f1f7ff}
