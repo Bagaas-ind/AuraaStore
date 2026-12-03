@@ -69,7 +69,7 @@ export default function App(){
     <main className="main">
       {tab==='home'&&<><section className="hero">
         <div className="hero-top"><span className="eyebrow"><span className="live-dot"/> JASA ORDER KOPI</span><span className="hero-spark">✳</span></div>
-        <h1>Ngopi enak,<br/><em>nggak perlu ribet.</em></h1><p>Pilih kopi favoritmu, tentukan outlet terdekat, dan pesan langsung lewat WhatsApp.</p>
+        <h1>Halo, Sobat Ngopi!<br/><em>Mau pesan apa hari ini?</em></h1><p>Pilih brand dan outlet tujuanmu. Menu serta ringkasan pesanan akan kami siapkan sebelum kamu lanjut ke WhatsApp.</p>
         <div className="hero-bottom"><div className="hero-mini"><span>☕</span><div><b>2 brand favorit</b><small>Kopken & Fore Coffee</small></div></div><div className="hero-art"><div className="cup">☕</div><span className="bubble b1">♥</span><span className="bubble b2">✦</span></div></div>
       </section>
       <section className="section"><div className="section-heading"><div><span className="kicker">PILIH FAVORITMU</span><h2>Mau ngopi apa hari ini?</h2></div><span className="step-tag">01 / 03</span></div>
