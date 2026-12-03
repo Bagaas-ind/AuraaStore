@@ -2,13 +2,8 @@ import type { Brand } from './outlets'
 export type MenuItem = { id:string; brand:Brand; name:string; category:string; price:number; description:string; image:string; sourceUrl?:string; popular?:boolean }
 const drinkArt = (name:string, category:string) => {
   const n=name.toLowerCase();
-  const liquid=n.includes('matcha')?'#78a978':(n.includes('choco')||n.includes('milo'))?'#79503f':(n.includes('aren')||n.includes('caramel')||n.includes('butterscotch'))?'#b77a45':'#a66c4d';
-  const food=category==='Makanan';
-  const art=food
-    ? '<ellipse cx="300" cy="320" rx="170" ry="24" fill="#7899b8" opacity=".2"/><path d="M155 275Q155 150 300 145Q445 150 445 275Q410 335 300 335Q190 335 155 275Z" fill="#c88b4e"/><path d="M190 265Q190 185 300 180Q410 185 410 265Q375 300 300 300Q225 300 190 265Z" fill="#f5d9a9"/><circle cx="300" cy="242" r="35" fill="#eaf3fc"/><path d="M190 225Q230 155 300 175Q365 150 410 225" fill="none" stroke="#fff1d6" stroke-width="18" stroke-linecap="round"/>'
-    : '<ellipse cx="300" cy="350" rx="125" ry="18" fill="#426b91" opacity=".18"/><path d="M205 120h190l-22 220q-73 25-146 0z" fill="#fff" opacity=".8"/><path d="M218 160h164l-18 170q-64 22-128 0z" fill="'+liquid+'"/><path d="M218 160q82 20 164 0l-3 25q-80 20-158 0z" fill="#f5e2c9"/><path d="M285 120l16-60 18 5-16 60" fill="#fff" stroke="#9dbbd7" stroke-width="7"/>';
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#cfe5fb"/></linearGradient></defs><rect width="600" height="420" rx="32" fill="url(#b)"/><circle cx="470" cy="80" r="90" fill="#fff" opacity=".5"/>'+art+'<text x="300" y="395" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#38658f">'+(food?'FRESH BAKED':n.includes('matcha')?'MATCHA SERIES':n.includes('choco')?'CHOCOLATE SERIES':'COFFEE SERIES')+'</text></svg>';
-  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  const photo = category==='Makanan' ? 'photo-1555507036-ab1f4038808a' : n.includes('matcha') ? 'photo-1515823064-d6e0c04616a7' : (n.includes('choco')||n.includes('milo')) ? 'photo-1517701604599-bb29b565090c' : n.includes('americano') ? 'photo-1517701550927-30cf4ba1dba5' : (n.includes('aren')||n.includes('latte')||n.includes('butterscotch')) ? 'photo-1461023058943-07fcbe16d735' : 'photo-1509042239860-f550ce710b93';
+  return 'https://images.unsplash.com/'+photo+'?auto=format&fit=crop&w=900&q=85';
 };
 export const MENU_SOURCES = { 'Kopi Kenangan': 'https://kenanganglobal.com/id/menu', 'Fore Coffee': 'https://fore.coffee/menu/' } as const;
 export const MENUS: MenuItem[] = [
