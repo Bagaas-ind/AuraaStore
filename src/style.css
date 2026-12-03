@@ -98,3 +98,61 @@ body{background:#edf4fc}.app-shell{background:#fff;max-width:520px}
 .outlet-image:after{content:"Foto outlet terverifikasi belum tersedia"}
 .menu-photo:after{content:"Foto produk resmi belum tersedia"}
 .channel-button{display:inline-flex;align-items:center;gap:8px;background:#176ed5;color:#fff;border-radius:11px;padding:11px 14px;text-decoration:none;font-size:10px;font-weight:800;box-shadow:0 6px 15px #1769d226}
+
+/* AuraaStore final pass: strict blue palette, clean imagery and tactile interactions */
+:root{color-scheme:light;--blue:#1769d2;--navy:#123b67}
+body{background:#edf3fa!important;color:#183653}
+.app-shell{background:#fff!important;max-width:520px;box-shadow:0 18px 60px #123b6712}
+.brand-icon{background:linear-gradient(140deg,#1158b4,#319bf3)!important}
+.brand-lockup b span{color:#2385e5!important}
+.location-pill{background:#f2f7fd!important;border-color:#dbe8f6!important;color:#2867a7!important}
+.hero{background:linear-gradient(120deg,#0e56ae 0%,#176fcf 55%,#48a5ef 100%)!important;color:#fff!important;border:0!important;box-shadow:0 16px 34px #145ca52c!important}
+.hero:after{border-color:#ffffff25!important;box-shadow:0 0 0 22px #ffffff0d,0 0 0 44px #ffffff08!important}
+.hero h1{color:#fff!important}.hero h1 em{color:#bfe5ff!important}.hero p{color:#e0f0ff!important}
+.eyebrow{background:#ffffff20!important;color:#fff!important;border:1px solid #ffffff38!important}
+.hero-mini{background:#ffffff1e!important;border-color:#ffffff38!important;color:#fff!important}.hero-mini small{color:#d7eaff!important}
+.kicker{color:#4d91d3!important}.section-heading h2,.checkout-card h2{color:#153e69!important}
+.brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+.brand-card{border:1px solid #e4edf7!important;border-radius:17px!important;transition:transform .2s,box-shadow .2s,border-color .2s}
+.brand-card.active{border:1.5px solid #1e7bdb!important;box-shadow:0 0 0 3px #1e7bdb17,0 9px 22px #1e7bdb12!important}
+.brand-photo{height:82px!important;background-image:none!important;background:linear-gradient(135deg,#eaf4ff,#cfe5fb)!important;display:grid;place-items:center}
+.brand-card:not(.fore):not(.tomoro) .brand-photo:after{content:"KK";font:900 28px 'Plus Jakarta Sans';color:#1769c7;background:#fff;border-radius:14px;padding:7px 13px;box-shadow:0 7px 18px #1d5a9a18}
+.brand-card.fore .brand-photo:after{content:"FORE";font:900 23px 'Plus Jakarta Sans';letter-spacing:-1px;color:#1769c7;background:#fff;border-radius:14px;padding:9px 12px}
+.brand-card.tomoro .brand-photo:after{content:"TOMORO";font:900 17px 'Plus Jakarta Sans';color:#1769c7;background:#fff;border-radius:14px;padding:10px 9px}
+.brand-card-copy{padding:10px 8px 11px!important}.brand-card-copy b{font-size:11px!important;min-height:26px}
+.gps-banner{background:#f0f7ff!important;border-color:#dcecff!important}.gps-banner b{color:#245486!important}.gps-banner small{color:#7794b4!important}
+.region-pills button.chosen,.category-row button.chosen,.brand-toggle button.chosen{background:#176ed5!important;border-color:#176ed5!important}
+.outlet-card,.menu-card,.cinema-card{border:1px solid #e6edf5!important;box-shadow:0 8px 24px #1b4b7610!important;border-radius:18px!important;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.outlet-image{height:150px!important;background:#eaf3fc!important;position:relative}
+.outlet-image img{width:100%;height:100%;object-fit:cover;display:block}
+.outlet-image:after{content:"Peta lokasi outlet";position:absolute;bottom:9px;left:10px;background:#ffffffdf;color:#426b91;border-radius:8px;padding:5px 8px;font-size:8px;font-weight:700}
+.outlet-image img[src^="https://staticmap.openstreetmap.de"]{position:relative;z-index:1}
+.outlet-image:has(img[src^="https://staticmap.openstreetmap.de"]):after{display:none}
+.menu-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.menu-card{margin:0!important}.menu-photo{height:140px!important;background:#eaf3fc!important;position:relative}
+.menu-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.menu-info{padding:11px!important}.menu-info h3{font-size:12px!important;line-height:1.35;min-height:32px;color:#183b60}
+.menu-info p{font-size:9px;line-height:1.5;min-height:34px;color:#8195aa}
+.menu-bottom b{color:#1769c9!important;font-size:12px}.menu-bottom button{background:#176ed5!important}
+.searchbox{border-radius:13px!important;border-color:#dfe9f5!important}.category-row button{border-radius:11px!important}
+.select-outlet{background:#edf5ff!important;color:#176ed5!important}.select-outlet.selected{background:#e9fbf4!important;color:#14936a!important}
+.bottom-promo{background:linear-gradient(125deg,#eaf4ff,#d5eaff)!important;border:1px solid #d4e7fb!important;border-radius:20px!important}
+.bottom-promo h2{color:#174878!important}.channel-button,.primary-btn{background:linear-gradient(100deg,#155fc4,#278eea)!important}
+.bottom-nav{background:#fff!important;border-color:#e5edf6!important;box-shadow:0 -8px 25px #173e640b}
+.nav-active,.nav-active small{color:#176ed5!important}
+.soft-notice{background:#f2f7fd!important;border-color:#e0ebf7!important;color:#5b7896!important}
+.cinema-intro{display:flex;gap:12px;align-items:center;background:#eef6ff;border:1px solid #dceafb;border-radius:16px;padding:14px;margin:14px 0}
+.cinema-intro>span{width:42px;height:42px;border-radius:13px;background:#fff;color:#1769c9;display:grid;place-items:center}
+.cinema-intro b,.cinema-intro small{display:block}.cinema-intro b{font-size:12px;color:#174878}.cinema-intro small{font-size:9px;color:#7790aa;line-height:1.45;margin-top:3px}
+.cinema-card{margin:12px 0;background:#fff}
+.cinema-art{height:118px;background:linear-gradient(120deg,#123d73,#1769c9 65%,#56a8ed);display:flex;align-items:center;justify-content:space-between;padding:22px;color:#fff}
+.ticket-visual{width:66px;height:66px;border-radius:18px;background:#ffffff20;display:grid;place-items:center;border:1px solid #ffffff55}
+.cinema-brand{font-size:11px;font-weight:900;letter-spacing:1.5px;background:#fff;color:#1559a5;padding:9px 12px;border-radius:9px}
+.cinema-body{padding:14px}.cinema-body>small{font-size:8px;letter-spacing:1px;color:#5b91c7;font-weight:800}
+.cinema-body h3{font:800 15px 'Plus Jakarta Sans';color:#173e68;margin:6px 0}
+.cinema-body p{display:flex;gap:6px;font-size:9px;line-height:1.5;color:#7890a8;margin:0 0 13px}.cinema-body p svg{flex:none}
+.cinema-body>div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #edf2f8;padding-top:11px}
+.cinema-body a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:#3578b9;font-size:9px;font-weight:800}
+.cinema-body a.cinema-book{background:#176ed5;color:#fff;padding:10px 12px;border-radius:10px}
+.cart-line img{width:58px;height:58px;object-fit:cover;border-radius:12px;background:#eaf3fc}
+@media(max-width:390px){.brand-photo{height:70px!important}.brand-card-copy b{font-size:10px!important}.hero h1{font-size:26px}.menu-photo{height:120px!important}.cinema-body>div{align-items:stretch;flex-direction:column}.cinema-body a.cinema-book{justify-content:center}}
