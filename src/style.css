@@ -507,3 +507,118 @@ body{background:#edf4f1}
 .gps-banner>button.gps-refresh{display:flex;align-items:center;gap:5px;white-space:nowrap;padding:9px 10px;border-radius:10px;background:#e2effb;color:#2e73b2;font-size:9px;font-weight:800}
 .dark-mode .gps-banner>button.gps-refresh{background:#294966;color:#d2eaff}
 .checkout-card label input,.checkout-card label select,.checkout-card label textarea{width:100%}
+
+/* FINAL VISUAL DIRECTION — SEA BLUE DAY / DEEP NAVY NIGHT */
+:root{--sea-50:#f0f8ff;--sea-100:#dcefff;--sea-200:#b9ddf6;--sea-400:#58a9df;--sea-500:#2788c9;--sea-600:#176da9;--sea-700:#125584;--navy-950:#071629;--navy-900:#0b1d35;--navy-850:#102641;--navy-800:#15304e}
+body{background:linear-gradient(180deg,#e9f5ff 0%,#f5faff 44%,#e8f3fb 100%)}
+.app-shell{background:#f7fbff;color:#17334e}
+.topbar,.bottom-nav{background:#f9fcfff2;border-color:#deebf5}
+.brand-icon{background:linear-gradient(145deg,#38a2df,#176da9);box-shadow:0 8px 18px #176da933}
+.brand-lockup b span{color:#2388c5}
+.location-pill,.theme-toggle{background:#edf7ff;border-color:#d6e9f7;color:#267eaf}
+.hero{background:linear-gradient(130deg,#0f5d98 0%,#167db8 52%,#54b3df 100%);box-shadow:0 16px 36px #145d8b29}
+.hero:after{border-color:#ffffff30;box-shadow:0 0 0 25px #ffffff10,0 0 0 50px #ffffff08}
+.hero h1,.hero-question{color:#fff}
+.hero h1 em,.hero-spark{color:#d2f0ff}
+.hero p{color:#d7efff}
+.eyebrow{background:#ffffff20;color:#e5f6ff}
+.hero-mini{background:#ffffff18;border-color:#ffffff30;color:#f1faff}
+.hero-mini small{color:#d4eaff}
+.kicker{color:#3f91c1}
+.section-heading h2,.page-title h1,.checkout-card h2{color:#163b5a}
+.brand-card,.outlet-card,.menu-card,.checkout-card,.cart-lines,.empty-state{background:#fff;border-color:#e0edf6;box-shadow:0 7px 22px #174e7510}
+.brand-card.active{border-color:#5ba9d7;box-shadow:0 0 0 3px #5ba9d722,0 8px 20px #174e7510}
+.brand-card-copy b{color:#193f5c}
+.brand-card-copy>span{color:#64849d}
+.brand-photo{background-position:center}
+.brand-toggle button.chosen,.region-pills button.chosen,.category-row button.chosen{background:#1979b4;border-color:#1979b4;color:#fff}
+.gps-banner,.selected-outlet-banner,.soft-notice{background:#edf7fd;border-color:#d9ebf6;color:#3f6f8d}
+.searchbox{background:#fff;border-color:#dceaf4}
+.outlet-card{overflow:hidden}
+.outlet-image{height:156px;background:#d9ebf8;position:relative;overflow:hidden}
+.outlet-image .outlet-map-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.outlet-image .outlet-streetview{position:absolute;inset:0;width:100%;height:100%;border:0;background:#dcecf7}
+.outlet-image:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#09233c22,transparent 45%,#09233c12)}
+.brand-chip,.status-chip{z-index:2}
+.outlet-body{background:#fff}
+.outlet-title h3{color:#183c59}
+.outlet-title p,.outlet-meta span{color:#718da4}
+.distance,.outlet-meta a,.text-link{color:#197bb8}
+.outlet-card-actions .outlet-detail-button{background:#f0f8fc;border-color:#d9e9f2;color:#397b9f}
+.select-outlet{background:#197bb5;color:#fff}
+.select-outlet.selected{background:#165b8c;color:#fff}
+.primary-btn,.sheet-actions button:last-child{background:linear-gradient(105deg,#176da9,#2698cf);color:#fff}
+.menu-photo{background:linear-gradient(145deg,#f0f8fd,#e3f0f7)}
+.menu-bottom button{background:#e6f3fb;color:#176da9}
+.menu-bottom b{color:#234c68}
+.menu-price-note{background:#f0f7fc;border-color:#dfedf5;color:#69869a}
+.bottom-promo{background:linear-gradient(120deg,#e4f3fc,#f0f8ff);border-color:#d9eaf4}
+.bottom-promo h2{color:#17476b}
+.nav-active,.nav-active small{color:#167bb8!important}
+.nav-icon i{background:#2189c3}
+.page-title>button{background:#fff;border-color:#dceaf4;color:#267da9}
+.outlet-detail-sheet{background:#fafdff}
+.sheet-heading h2{color:#153b58}
+.sheet-map,.sheet-photo-frame{border-radius:16px;overflow:hidden;background:#dcecf6}
+.sheet-photo-frame{height:215px;position:relative;margin:16px 0 12px}
+.sheet-photo-frame iframe{width:100%;height:100%;border:0}
+.streetview-label{position:absolute;z-index:2;left:10px;top:10px;background:#0b2a45d9;color:#eaf7ff;padding:6px 9px;border-radius:99px;font-size:8px;font-weight:800;letter-spacing:.6px;pointer-events:none}
+.sheet-map{height:185px;margin:0 0 14px}
+.sheet-map iframe{width:100%;height:100%;border:0}
+.sheet-info>span{color:#7290a6}
+.sheet-info p{color:#34546b}
+.sheet-info a{color:#197bb8}
+.sheet-actions{background:#fafdff}
+.sheet-actions button{background:#e8f4fb;color:#315e79}
+.intro-screen{background:linear-gradient(180deg,#54b4e3 0%,#2388c2 46%,#0d4779 100%);overflow:hidden}
+.sky-scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#7bc9ed 0%,#3b9fd4 52%,#145d91 100%)}
+.sky-scene:before,.sky-scene:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff20;pointer-events:none}
+.sky-scene:before{width:390px;height:390px;left:-180px;top:-170px;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff06}
+.sky-scene:after{width:480px;height:480px;right:-260px;top:5%;box-shadow:0 0 0 34px #ffffff08}
+.sky-sun{position:absolute;width:94px;height:94px;border-radius:50%;right:16%;top:16%;background:radial-gradient(circle,#fffbdc 0%,#fff4bd 52%,#fff4bd00 72%);box-shadow:0 0 65px #fff7c477}
+.sky-cloud{position:absolute;width:170px;height:42px;border-radius:99px;background:linear-gradient(180deg,#fff 0%,#e9f6ff 100%);filter:drop-shadow(0 10px 12px #174f7b22);opacity:.94;animation:cloudDrift 13s ease-in-out infinite alternate}
+.sky-cloud:before,.sky-cloud:after{content:"";position:absolute;bottom:10px;border-radius:50%;background:inherit}
+.sky-cloud:before{width:66px;height:66px;left:28px}
+.sky-cloud:after{width:84px;height:84px;left:72px}
+.cloud-one{left:-24px;top:22%;transform:scale(.82)}
+.cloud-two{right:-35px;top:37%;transform:scale(1.08);animation-delay:-4s}
+.cloud-three{left:18%;top:59%;transform:scale(.62);opacity:.62;animation-delay:-8s}
+.sky-horizon{position:absolute;left:-15%;right:-15%;height:190px;bottom:-130px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#d5f0f7,#f7fbff)}
+.intro-screen .intro-logo,.intro-screen>b,.intro-screen>small,.intro-loader{z-index:2;position:relative}
+.intro-screen .intro-logo{background:#ffffff25;border-color:#ffffff70;backdrop-filter:blur(8px);box-shadow:0 16px 45px #063c6540}
+.intro-screen>b{color:#fff;text-shadow:0 3px 20px #0d477944}
+.intro-screen>b span{color:#e0f6ff}
+.intro-screen>small{color:#e5f7ff}
+.intro-loader{background:#ffffff55}
+.intro-loader i{background:#fff}
+@keyframes cloudDrift{from{translate:-8px 0}to{translate:22px 8px}}
+/* Navy night mode: every text and surface stays readable */
+.dark-mode,.dark-mode .app-shell{background:#071629;color:#e6f3ff}
+.dark-mode .topbar,.dark-mode .bottom-nav,.dark-mode .outlet-detail-sheet,.dark-mode .sheet-actions{background:#0b1d35;border-color:#203c5a}
+.dark-mode .brand-lockup,.dark-mode .brand-lockup b,.dark-mode .section-heading h2,.dark-mode .checkout-card h2,.dark-mode .page-title h1,.dark-mode .menu-info h3,.dark-mode .sheet-heading h2,.dark-mode .outlet-title h3{color:#e8f5ff}
+.dark-mode .brand-lockup b span{color:#76c9f0}
+.dark-mode p,.dark-mode small,.dark-mode .outlet-title p,.dark-mode .menu-info p,.dark-mode .outlet-note,.dark-mode .sheet-info p{color:#a9c4da}
+.dark-mode .hero{background:linear-gradient(130deg,#0a2d50 0%,#10436a 55%,#17638a 100%);border-color:#245577}
+.dark-mode .hero h1,.dark-mode .hero-question{color:#f3faff}
+.dark-mode .hero p,.dark-mode .hero-mini small{color:#c1e3f5}
+.dark-mode .brand-card,.dark-mode .outlet-card,.dark-mode .menu-card,.dark-mode .checkout-card,.dark-mode .cart-lines,.dark-mode .empty-state{background:#102641;border-color:#24435f;box-shadow:0 8px 25px #0002}
+.dark-mode .brand-card-copy b,.dark-mode .menu-bottom b,.dark-mode .cart-line-info b,.dark-mode .cart-line-info strong{color:#e4f3ff}
+.dark-mode .brand-card-copy>span,.dark-mode .outlet-meta span,.dark-mode .outlet-title p{color:#a3c0d7}
+.dark-mode .theme-toggle,.dark-mode .location-pill,.dark-mode .searchbox,.dark-mode .region-pills button,.dark-mode .category-row button,.dark-mode .brand-toggle button,.dark-mode .page-title>button{background:#102b49;color:#cbe9fb;border-color:#294a69}
+.dark-mode .gps-banner,.dark-mode .soft-notice,.dark-mode .selected-outlet-banner,.dark-mode .menu-price-note,.dark-mode .workflow-step>span{background:#102d4b;border-color:#244b6c;color:#c4e5f7}
+.dark-mode .outlet-body,.dark-mode .menu-info{background:#102641}
+.dark-mode .menu-photo{background:#142f4a}
+.dark-mode .menu-bottom button{background:#1b4566;color:#bfe7fb}
+.dark-mode .outlet-card-actions .outlet-detail-button{background:#153451;border-color:#2a4e6b;color:#b9def2}
+.dark-mode .select-outlet{background:#176da9;color:#fff}
+.dark-mode .primary-btn,.dark-mode .sheet-actions button:last-child{background:linear-gradient(105deg,#176da9,#238cc3);color:#fff}
+.dark-mode .sheet-close{background:#173955;color:#cbe9fa}
+.dark-mode .sheet-info>span{color:#91b7d0}
+.dark-mode .sheet-info a{color:#78c9ef}
+.dark-mode .sheet-actions button{background:#153653;color:#d2ebfa}
+.dark-mode .bottom-promo{background:linear-gradient(120deg,#102b48,#123653);border-color:#284a67}
+.dark-mode .bottom-promo h2{color:#e5f5ff}
+.dark-mode .nav-active,.dark-mode .nav-active small{color:#7ccbf0!important}
+.dark-mode .menu-empty{color:#d8edfa}
+@media(max-width:380px){.outlet-image{height:140px}.sheet-photo-frame{height:190px}.brand-grid{gap:8px}}
+@media(prefers-reduced-motion:reduce){.sky-cloud,.intro-logo,.intro-loader i{animation:none!important}}
