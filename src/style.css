@@ -622,3 +622,5 @@ body{background:linear-gradient(180deg,#e9f5ff 0%,#f5faff 44%,#e8f3fb 100%)}
 .dark-mode .menu-empty{color:#d8edfa}
 @media(max-width:380px){.outlet-image{height:140px}.sheet-photo-frame{height:190px}.brand-grid{gap:8px}}
 @media(prefers-reduced-motion:reduce){.sky-cloud,.intro-logo,.intro-loader i{animation:none!important}}
+
+.outlet-photo-label{position:absolute;z-index:3;left:10px;bottom:9px;padding:5px 8px;border-radius:7px;background:#09233cc9;color:#eff9ff;font-size:7px;font-weight:800;letter-spacing:.65px;pointer-events:none}
