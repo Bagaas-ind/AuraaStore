@@ -160,3 +160,37 @@ body{background:#edf3fa!important;color:#183653}
 .menu-price-note{font-size:9px;line-height:1.5;color:#8195aa;background:#f5f9fe;border:1px solid #e7eff8;border-radius:11px;padding:9px 11px;margin:3px 0 12px}
 .bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 .bottom-nav button{min-width:0}.bottom-nav small{font-size:8px}
+
+/* AuraaShop identity + visual reliability */
+.brand-lockup{gap:12px!important}.brand-icon{width:48px!important;height:48px!important;border-radius:16px!important;background:linear-gradient(145deg,#0d58b7,#3a9cf0)!important;display:grid;place-items:center;box-shadow:0 8px 18px #1769d52a!important}
+.brand-icon svg{width:30px;height:30px}.brand-lockup small{letter-spacing:1.7px!important;font-size:8px!important;color:#8199b3!important}
+.hero{min-height:320px!important;padding:27px 24px 22px!important;position:relative;isolation:isolate;overflow:hidden}
+.hero h1{font-size:34px!important;line-height:1.12!important;letter-spacing:-1.4px!important;max-width:330px}
+.hero h1 em{font-style:normal;color:#c9e8ff!important}
+.hero-question{color:#fff!important;font-size:19px!important;font-weight:800!important;line-height:1.25!important;margin:12px 0 5px!important;letter-spacing:-.35px}
+.hero p{max-width:340px!important;color:#eaf5ff!important;font-size:13px!important;line-height:1.65!important}
+.hero-spark{width:60px;height:60px;border-radius:20px;background:#ffffff1b;border:1px solid #ffffff38;display:grid;place-items:center;position:relative;z-index:1}
+.hero-spark svg{width:38px;height:38px}
+.hero-art{width:130px!important;height:116px!important;right:20px!important;bottom:8px!important;display:grid;place-items:center}
+.aura-orb{width:90px;height:90px;border-radius:30px;background:linear-gradient(145deg,#ffffff3b,#ffffff0c);border:1px solid #ffffff55;display:grid;place-items:center;transform:rotate(-10deg);box-shadow:0 15px 35px #083e8730}
+.aura-orb svg{width:58px;height:58px;filter:drop-shadow(0 6px 10px #06417c45)}
+.hero-mini{max-width:270px!important;min-height:60px!important;gap:10px!important;background:#ffffff20!important;border:1px solid #ffffff44!important}
+.mini-mark{width:34px;height:34px;border-radius:11px;background:#ffffff22;display:grid;place-items:center;flex:none}.mini-mark svg{width:24px;height:24px}
+.bubble{background:#fff!important;color:#1769c9!important;box-shadow:0 5px 14px #073c7a25}
+.intro-screen{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 38%,#3b9cf0 0%,#1769c9 42%,#0d3e7b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;animation:introFade .35s ease}
+.intro-logo{width:94px;height:94px;border-radius:30px;background:#ffffff1c;border:1px solid #ffffff55;display:grid;place-items:center;box-shadow:0 18px 45px #082d6040;animation:logoFloat 1.6s ease-in-out infinite}
+.intro-logo svg{width:64px;height:64px}
+.intro-screen>b{font:800 32px 'Plus Jakarta Sans';letter-spacing:-1.4px;margin-top:18px}.intro-screen>b span{color:#c8e9ff}
+.intro-screen>small{font-size:9px;letter-spacing:3px;color:#d6edff;margin-top:5px;font-weight:800}
+.intro-loader{width:110px;height:3px;background:#ffffff40;border-radius:99px;overflow:hidden;margin-top:35px}
+.intro-loader i{display:block;width:40%;height:100%;background:#fff;border-radius:99px;animation:loaderRun 1.8s ease-in-out forwards}
+@keyframes loaderRun{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes introFade{from{opacity:0}to{opacity:1}}
+.menu-photo{background:linear-gradient(145deg,#e8f3ff,#c4e1fb)!important;overflow:hidden}
+.menu-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.menu-photo img[src^="data:image/svg+xml"]{object-fit:cover!important}
+.menu-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,#164b7c0b);pointer-events:none}
+.brand-photo{background-position:center!important;background-size:cover!important}
+.footer-brand .brand-icon{width:38px!important;height:38px!important}
+@media(max-width:390px){.hero{min-height:310px!important;padding:23px 19px 18px!important}.hero h1{font-size:30px!important}.hero-question{font-size:17px!important}.hero-art{opacity:.75;right:6px!important}.hero-mini{max-width:235px!important}}
