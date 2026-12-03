@@ -5,7 +5,7 @@ const drinkArt = (name:string, category:string) => {
   const photo = category==='Makanan' ? 'photo-1555507036-ab1f4038808a' : n.includes('matcha') ? 'photo-1515823064-d6e0c04616a7' : (n.includes('choco')||n.includes('milo')) ? 'photo-1517701604599-bb29b565090c' : n.includes('americano') ? 'photo-1517701550927-30cf4ba1dba5' : (n.includes('aren')||n.includes('latte')||n.includes('butterscotch')) ? 'photo-1461023058943-07fcbe16d735' : 'photo-1509042239860-f550ce710b93';
   return 'https://images.unsplash.com/'+photo+'?auto=format&fit=crop&w=900&q=85';
 };
-export const MENU_SOURCES = { 'Kopi Kenangan': 'https://kenanganglobal.com/id/menu', 'Fore Coffee': 'https://fore.coffee/menu/' } as const;
+export const MENU_SOURCES = { 'Kopi Kenangan': 'https://kenanganglobal.com/id/menu', 'Fore Coffee': 'https://fore.coffee/menu/', 'Tomoro Coffee': 'https://tomoro-coffee.com/' } as const;
 export const MENUS: MenuItem[] = [
   {id:'kk-mantan',brand:'Kopi Kenangan',name:'Kopi Kenangan Mantan',category:'Kopi',price:22000,description:'Espresso, susu segar, dan gula aren. Harga referensi katalog publik.',image:drinkArt('Kopi Kenangan Mantan','Kopi'),sourceUrl:MENU_SOURCES['Kopi Kenangan'],popular:true},
   {id:'kk-hazelnut',brand:'Kopi Kenangan',name:'Hazelnut Latte',category:'Kopi',price:28000,description:'Espresso dan susu dengan sentuhan hazelnut.',image:drinkArt('Hazelnut Latte','Kopi'),sourceUrl:MENU_SOURCES['Kopi Kenangan'],popular:true},
