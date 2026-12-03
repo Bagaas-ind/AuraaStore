@@ -58,7 +58,7 @@ export default function App(){
     if(totalQty<STORE_CONFIG.minimumOrder){notify(`Minimal pesanan ${STORE_CONFIG.minimumOrder} cup`);return}
     if(!STORE_CONFIG.whatsappNumber){notify('Nomor WhatsApp admin belum diatur. Hubungi admin untuk demo.');return}
     const lines=cart.map((l,i)=>`${i+1}. ${l.item.name} x${l.qty}\n   ${l.size} • ${l.temperature} • Gula ${l.sugar} • Es ${l.ice}${l.note?`\n   Catatan: ${l.note}`:''} — ${money(l.item.price*l.qty)}`).join('\n')
-    const distText=coords?`${distance(coords.lat,coords.lng,selected.lat,selected.lng).toFixed(1)} km`:'Tidak tersedia'
+    const distText=coords&&selected.lat!==undefined&&selected.lng!==undefined?`${distance(coords.lat,coords.lng,selected.lat,selected.lng).toFixed(1)} km`:'Tidak tersedia'
     const text=`Halo Admin ${STORE_CONFIG.businessName}, saya ingin order:\n\nNama: ${customer}\nBrand: ${brand}\nOutlet: ${selected.name}\nAlamat: ${selected.address}\nJarak: ${distText}\nPengambilan: ${pickup}\n\n${lines}\n\nTotal estimasi: ${money(total)}\nCatatan umum: ${generalNote||'-'}\n\nMohon konfirmasi ketersediaan dan total akhir.`
     window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,'_blank','noopener,noreferrer')
   }
