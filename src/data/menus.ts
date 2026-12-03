@@ -21,5 +21,8 @@ export const MENUS: MenuItem[] = [
   {id:'fore-dark-choco',brand:'Fore Coffee',name:'Iced Dark Chocolate',category:'Non-Kopi',price:34000,description:'Cokelat hitam dan susu.',image:img('photo-1542990253-0b8be4c4b5b2')},
   {id:'fore-milo',brand:'Fore Coffee',name:'Iced Classic Milo',category:'Non-Kopi',price:25000,description:'Minuman malt cokelat creamy.',image:img('photo-1542990253-0b8be4c4b5b2')},
   {id:'fore-croissant',brand:'Fore Coffee',name:'Butter Croissant',category:'Makanan',price:24000,description:'Pastry berlapis dengan aroma butter.',image:img('photo-1555507036-ab1f4038808a')},
-  {id:'fore-roll',brand:'Fore Coffee',name:'Roll Cake Cheese Pandan',category:'Makanan',price:27000,description:'Roll cake pandan dengan vanilla cream dan keju.',image:img('photo-1578985545062-69928b1d9587')}
+  {id:'fore-roll',brand:'Fore Coffee',name:'Roll Cake Cheese Pandan',category:'Makanan',price:27000,description:'Roll cake pandan dengan vanilla cream dan keju.',image:img('photo-1578985545062-69928b1d9587')},
+  {id:'tomoro-oat',brand:'Tomoro Coffee',name:'TOMORO Oat Latte',category:'Kopi',price:29000,description:'Espresso dan oat milk; harga indikatif untuk demo, cek harga outlet.',image:img('photo-1461023058943-07fcbe16d735'),popular:true},
+  {id:'tomoro-americano',brand:'Tomoro Coffee',name:'Iced Americano',category:'Kopi',price:20000,description:'Kopi espresso dingin; harga indikatif untuk demo, cek harga outlet.',image:img('photo-1517701604599-bb29b565090c')},
+  {id:'tomoro-matcha',brand:'Tomoro Coffee',name:'Matcha Latte',category:'Non-Kopi',price:28000,description:'Minuman matcha; harga indikatif untuk demo, cek harga outlet.',image:img('photo-1515823064-d6e0c04616a7')}
 ]
