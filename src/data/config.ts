@@ -1,6 +1,7 @@
 export const STORE_CONFIG = {
   businessName: 'AuraaStore',
-  whatsappNumber: '', // Isi nomor admin format 628xxxxxxxxxx sebelum checkout live.
+  whatsappNumber: '', // Nomor admin AuraaStore format 628xxxxxxxxxx.
+  whatsappChannelUrl: '', // Tautan saluran WhatsApp AuraaStore.
   minimumOrder: 2,
   closingBufferMinutes: 30,
   timezone: 'Asia/Jakarta',
