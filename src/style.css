@@ -194,3 +194,9 @@ body{background:#edf3fa!important;color:#183653}
 .brand-photo{background-position:center!important;background-size:cover!important}
 .footer-brand .brand-icon{width:38px!important;height:38px!important}
 @media(max-width:390px){.hero{min-height:310px!important;padding:23px 19px 18px!important}.hero h1{font-size:30px!important}.hero-question{font-size:17px!important}.hero-art{opacity:.75;right:6px!important}.hero-mini{max-width:235px!important}}
+
+/* Source and catalog controls */
+.menu-source-link{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:#f0f7ff;border:1px solid #dceafb;border-radius:12px;padding:10px 12px;margin:8px 0 13px;color:#2466a5;font-size:10px;font-weight:800}
+.menu-source-link svg{width:14px;height:14px;flex:none}
+.menu-info small{color:#4b8ac4!important;letter-spacing:.8px;font-weight:800}
+.intro-screen>b{font-size:30px}
