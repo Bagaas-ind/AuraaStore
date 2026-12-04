@@ -8,7 +8,7 @@ import { buildWhatsAppUrl } from './lib/whatsapp'
 type CartLine = { key:string; item:MenuItem; qty:number; size:string; temperature:string; sugar:string; ice:string; note:string }
 type Tab = 'home'|'outlets'|'cart'|'how'|'cinema'
 type RegionFilter = Region | 'Semua wilayah'
-const BRANDS: Brand[] = Array.from(new Set([...OUTLETS.map(outlet=>outlet.brand),...MENUS.map(menu=>menu.brand)])).sort((a,b)=>a.localeCompare(b,'id'))
+const BRANDS: Brand[] = Array.from(new Set(OUTLETS.map(outlet=>outlet.brand))).sort((a,b)=>a.localeCompare(b,'id'))
 const REGION_FILTERS: RegionFilter[] = ['Semua wilayah', ...Array.from(new Set(OUTLETS.map(outlet => outlet.region))).sort((a,b)=>a.localeCompare(b,'id'))]
 const money = (n:number) => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n)
 const distance = (a:number,b:number,c:number,d:number) => {
@@ -20,7 +20,7 @@ const defaultPrefs = {size:'Regular',temperature:'Ice',sugar:'Normal',ice:'Norma
 
 export default function App(){
   const [tab,setTab]=useState<Tab>('home')
-  const [darkMode,setDarkMode]=useState(()=>localStorage.getItem('jasdor-theme')==='dark')
+  const [darkMode,setDarkMode]=useState(()=>localStorage.getItem(APP_OPTIONS.themeStorageKey)==='dark')
   const [showIntro,setShowIntro]=useState(true)
   const [brand,setBrand]=useState<Brand>(BRANDS[0] ?? 'Demo Brand')
   const [region,setRegion]=useState<RegionFilter>('Semua wilayah')
@@ -32,7 +32,7 @@ export default function App(){
   const [query,setQuery]=useState('')
   const [outletQuery,setOutletQuery]=useState('')
   const [category,setCategory]=useState('Semua')
-  const [cart,setCart]=useState<CartLine[]>(()=>{try{return JSON.parse(localStorage.getItem('jasdor-cart')||'[]')}catch{return []}})
+  const [cart,setCart]=useState<CartLine[]>(()=>{try{return JSON.parse(localStorage.getItem(APP_OPTIONS.cartStorageKey)||'[]')}catch{return []}})
   const [custom,setCustom]=useState<MenuItem|null>(null)
   const [prefs,setPrefs]=useState(defaultPrefs)
   const [customer,setCustomer]=useState('')
@@ -51,9 +51,9 @@ export default function App(){
   const [cinemaQty,setCinemaQty]=useState(1)
   const [cinemaCustomer,setCinemaCustomer]=useState('')
   const [cinemaNote,setCinemaNote]=useState('')
-  useEffect(()=>{localStorage.setItem('jasdor-cart',JSON.stringify(cart))},[cart])
-  useEffect(()=>{localStorage.setItem('jasdor-theme',darkMode?'dark':'light')},[darkMode])
-  useEffect(()=>{const timer=window.setTimeout(()=>setShowIntro(false),2000);return()=>window.clearTimeout(timer)},[])
+  useEffect(()=>{localStorage.setItem(APP_OPTIONS.cartStorageKey,JSON.stringify(cart))},[cart])
+  useEffect(()=>{localStorage.setItem(APP_OPTIONS.themeStorageKey,darkMode?'dark':'light')},[darkMode])
+  useEffect(()=>{const timer=window.setTimeout(()=>setShowIntro(false),APP_OPTIONS.introDurationMs);return()=>window.clearTimeout(timer)},[])
   // Location permission is requested only after the visitor taps the location button.
   // This avoids triggering a browser permission prompt immediately on page load.
   useEffect(()=>{
@@ -75,14 +75,14 @@ export default function App(){
   const chooseOutlet=(o:Outlet)=>{if(cart.length>0&&(selected?.id!==o.id||cart.some(line=>line.item.brand!==o.brand))){setCart([]);notify('Outlet atau brand berubah. Keranjang lama dikosongkan agar pesanan tidak tercampur.')}setSelected(o);setBrand(o.brand);setCategory('Semua');setQuery('');setTab('home');window.setTimeout(()=>document.querySelector('.menu-section')?.scrollIntoView({behavior:'smooth',block:'start'}),120);notify('Outlet dipilih. Jam operasional, stok, dan harga tetap dikonfirmasi Admin.')}
   const checkout=()=>{
     if(!customer.trim()){notify('Isi nama pemesan terlebih dahulu');return}
-    if(pickup==='Dikirim ojol'&&!deliveryAddress.trim()){notify('Isi alamat pengiriman untuk pesanan ojol');return}
+    if(pickup===APP_OPTIONS.pickupMethods[1]&&!deliveryAddress.trim()){notify('Isi alamat pengiriman untuk pesanan ojol');return}
     const whatsappUrl=buildWhatsAppUrl(STORE_CONFIG.whatsappNumber, '');if(!whatsappUrl){notify('Atur nomor WhatsApp Admin yang valid (format internasional, contoh 62812xxxx).');return}
     if(!selected){notify('Pilih outlet terlebih dahulu');setTab('outlets');return}
     if(totalQty<STORE_CONFIG.minimumOrder){notify(`Minimal pesanan ${STORE_CONFIG.minimumOrder} item`);return}
     
     const lines=cart.map((l,i)=>`${i+1}. ${l.item.name} x${l.qty}\n   ${l.size} • ${l.temperature} • Gula ${l.sugar} • Es ${l.ice}${l.note?`\n   Catatan: ${l.note}`:''} — ${money(l.item.price*l.qty)}`).join('\n')
     const distText=coords&&selected.lat!==undefined&&selected.lng!==undefined?`${distance(coords.lat,coords.lng,selected.lat,selected.lng).toFixed(1)} km`:'Tidak tersedia'
-    const text=`Halo Admin ${STORE_CONFIG.businessName}, saya ingin order:\n\nNama: ${customer}\nBrand: ${brand}\nOutlet: ${selected.name}\nAlamat: ${selected.address}\nJarak: ${distText}\nPengambilan: ${pickup}\nAlamat pengiriman: ${pickup==='Dikirim ojol'?deliveryAddress:'Ambil sendiri di kasir'}\n\n${lines}\n\nTotal estimasi: ${money(total)}\nCatatan umum: ${generalNote||'-'}\n\nMohon konfirmasi jam operasional, ketersediaan, harga, dan total akhir sebelum pembayaran.`
+    const text=`Halo Admin ${STORE_CONFIG.businessName}, saya ingin order:\n\nNama: ${customer}\nBrand: ${brand}\nOutlet: ${selected.name}\nAlamat: ${selected.address}\nJarak: ${distText}\nPengambilan: ${pickup}\nAlamat pengiriman: ${pickup===APP_OPTIONS.pickupMethods[1]?deliveryAddress:APP_OPTIONS.pickupMethods[0]}\n\n${lines}\n\nTotal estimasi: ${money(total)}\nCatatan umum: ${generalNote||'-'}\n\nMohon konfirmasi jam operasional, ketersediaan, harga, dan total akhir sebelum pembayaran.`
     window.open(buildWhatsAppUrl(STORE_CONFIG.whatsappNumber, text)!, '_blank', 'noopener,noreferrer')
   }
   const cinemaCheckout=()=>{
