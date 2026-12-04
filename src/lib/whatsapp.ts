@@ -1,6 +1,6 @@
 /** Build a safe WhatsApp Click-to-Chat URL for manual order handoff. */
 export function normalizeWhatsAppNumber(value: string): string {
-  return value.trim().replace(/[^\\d]/g, '')
+  return value.trim().replace(/\D/g, '')
 }
 
 export function buildWhatsAppUrl(phone: string, message: string): string | null {
