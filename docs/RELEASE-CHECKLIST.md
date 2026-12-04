@@ -20,7 +20,7 @@ Use this checklist before tagging a public release or deploying a customized bus
 ## Order workflow
 - [x] Browser smoke test covers outlet selection and empty-search fallback. Manual region/GPS permission testing remains required.
 - [ ] Test GPS permission allowed, denied, and unsupported.
-- [x] Browser smoke test covers product customization and cart persistence after reload. Recheck quantity/empty-cart behavior on a real device.
+- [x] Browser smoke test covers product customization, quantity increase/decrease, empty-cart state, and cart persistence after reload. Recheck on a real device after customization.
 - [x] Browser smoke test covers delivery address validation.
 - [ ] Test WhatsApp message content and destination on a real device after configuring the business number.
 - [x] Admin process for price, stock, accepted payment methods, cancellation, and fulfillment is documented. Payment instructions are sent manually after order confirmation; no gateway is expected. Payment instructions are sent manually after order confirmation; no gateway is expected.
