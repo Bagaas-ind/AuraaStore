@@ -1,4 +1,4 @@
-export type Region = 'Kota Tangerang' | 'Kabupaten Tangerang' | 'Kota Tangerang Selatan'
+export type Region = string
 export type Brand = 'Kopi Kenangan' | 'Fore Coffee' | 'Tomoro Coffee'
 export type Outlet = {
   id: string; brand: Brand; region: Region; name: string; address: string;
