@@ -109,7 +109,7 @@ docs/                    # Panduan teknis
 
 ## Release status
 
-This repository is a reusable frontend starter, not a turnkey production ordering platform. CI checks unit tests, TypeScript, and the production Vite build on Node.js 20 and 22. A Playwright browser workflow also checks outlet selection, menu customization, cart persistence after reload, delivery validation, WhatsApp destination validation, empty outlet search, cinema form, and dark mode. It captures mobile light/dark and desktop screenshots. [Open the latest successful browser run and download its screenshot artifact](https://github.com/Bagaas-ind/Jasdor-Template/actions/runs/47398034962). Before a customized deployment, follow [the release checklist](docs/RELEASE-CHECKLIST.md); real-device GPS and the business's actual WhatsApp destination still need to be tested after configuration.
+This repository is a reusable frontend starter, not a turnkey production ordering platform. CI checks unit tests, TypeScript, and the production Vite build on Node.js 20 and 22. A Playwright browser workflow also checks outlet selection, menu customization, cart quantity changes, empty-cart state, cart persistence after reload, delivery validation, WhatsApp destination validation, empty outlet search, cinema form, and dark mode. It captures mobile light/dark and desktop screenshots. [Open the latest successful browser run and download its screenshot artifact](https://github.com/Bagaas-ind/Jasdor-Template/actions/runs/47398527369). Before a customized deployment, follow [the release checklist](docs/RELEASE-CHECKLIST.md); real-device GPS and the business's actual WhatsApp destination still need to be tested after configuration.
 
 ## Status & roadmap
 
