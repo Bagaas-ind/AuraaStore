@@ -113,6 +113,7 @@ Harga dapat diatur per kombinasi outlet, produk, dan variasi. Margin dapat berup
 Dokumentasi:
 - [Pricing Engine](docs/PRICING-ENGINE.md)
 - [Supplier Provider Integration](docs/PROVIDER-INTEGRATION.md)
+- [Provider API Access Request (Flappyyu / provider lain)](docs/PROVIDER-ACCESS-REQUEST.md)
 
 **Batasan saat ini:** repository masih berupa frontend Vite dengan katalog statis dan checkout WhatsApp. Modul pricing adalah fondasi perhitungan, belum terhubung ke database/backend, dashboard admin, atau API supplier. Belum ada sinkronisasi harga real-time. Harga katalog saat ini tetap harus dianggap estimasi sampai diverifikasi admin.
 
