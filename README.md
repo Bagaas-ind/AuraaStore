@@ -97,6 +97,27 @@ Pastikan semua nama outlet, alamat, koordinat, harga, jam operasional, foto, dan
 
 Mengirim pesan WhatsApp bukan bukti bahwa pesanan telah diterima atau dibayar. Template ini tidak menyediakan integrasi inventori atau payment gateway secara bawaan.
 
+## Model harga, voucher, dan keuntungan
+
+JasDor memisahkan **harga modal**, **diskon voucher**, **biaya voucher**, **biaya layanan**, **harga jual**, dan **keuntungan**. Perhitungan domain tersedia di `src/domain/pricing.ts`.
+
+Rumus dasar:
+
+```text
+Modal bersih = harga modal - diskon voucher + biaya voucher + biaya layanan
+Keuntungan   = harga jual - modal bersih
+```
+
+Harga dapat diatur per kombinasi outlet, produk, dan variasi. Margin dapat berupa nominal tetap atau persentase. Jika harga modal belum diketahui, sistem tidak boleh mengarang angka keuntungan.
+
+Dokumentasi:
+- [Pricing Engine](docs/PRICING-ENGINE.md)
+- [Supplier Provider Integration](docs/PROVIDER-INTEGRATION.md)
+
+**Batasan saat ini:** repository masih berupa frontend Vite dengan katalog statis dan checkout WhatsApp. Modul pricing adalah fondasi perhitungan, belum terhubung ke database/backend, dashboard admin, atau API supplier. Belum ada sinkronisasi harga real-time. Harga katalog saat ini tetap harus dianggap estimasi sampai diverifikasi admin.
+
+Untuk sinkronisasi otomatis diperlukan backend tepercaya, database, autentikasi admin, audit log, dan API supplier resmi/berizin. Jangan menyimpan API key di frontend atau variabel `VITE_*`.
+
 ## Deployment
 
 Dapat di-deploy ke layanan hosting statis yang mendukung Vite, misalnya Vercel atau Netlify.
