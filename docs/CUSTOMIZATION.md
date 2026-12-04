@@ -16,7 +16,7 @@ JasDor memakai data statis di frontend. Ikuti checklist sebelum memakai template
 
 | File | Fungsi |
 |---|---|
-| `src/data/config.ts` | Nama bisnis, WhatsApp, minimum order, buffer tutup |
+| `src/data/config.ts` | Nama bisnis, WhatsApp, minimum order, kategori menu, metode pickup, jaringan bioskop, dan storage keys |
 | `src/data/outlets.ts` | Tipe brand/wilayah dan daftar outlet; brand dapat ditambahkan tanpa mengedit daftar pilihan di UI |
 | `src/data/menus.ts` | Produk, kategori, harga, gambar |
 | `src/App.tsx` | Halaman dan interaksi |
