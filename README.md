@@ -1,162 +1,70 @@
-# AuraaStore
+# JasDor Template
 
-**Your Favorite Coffee, Just a Tap Away.**
+**Open-source website template untuk bisnis jasa order di Indonesia.**
 
-AuraaStore adalah aplikasi web **mobile-first** untuk menjelajahi katalog minuman dan makanan, menemukan outlet, lalu mengirim permintaan pemesanan kepada admin melalui WhatsApp. Aplikasi ini juga menyediakan alur permintaan tiket bioskop.
+JasDor adalah fondasi website pemesanan yang dapat dikustomisasi untuk bisnis dengan katalog produk, banyak outlet, pemilihan lokasi, keranjang, dan pengajuan pesanan melalui WhatsApp.
 
-> AuraaStore merupakan layanan pemesanan independen, bukan aplikasi resmi Kopi Kenangan, Fore Coffee, TOMORO Coffee, Cinema XXI, CGV, maupun Cinepolis.
+> Proyek ini adalah template independen. Bukan platform resmi, bukan layanan transaksi otomatis, dan tidak berafiliasi dengan brand pihak ketiga yang mungkin digunakan sebagai data demonstrasi.
 
----
+## Tujuan
 
-## Daftar Isi
+Menyediakan source code awal agar developer dapat membangun website jasa order untuk kedai, toko, bisnis makanan-minuman, layanan lokal, dan usaha lain yang membutuhkan katalog serta alur pemesanan.
 
-- [Tentang Proyek](#tentang-proyek)
-- [Layanan dan Brand](#layanan-dan-brand)
-- [Fitur](#fitur)
-- [Alur Pemesanan](#alur-pemesanan)
-- [Wilayah Target](#wilayah-target)
-- [Teknologi](#teknologi)
-- [Menjalankan Secara Lokal](#menjalankan-secara-lokal)
-- [Konfigurasi](#konfigurasi)
-- [Data dan Batasan](#data-dan-batasan)
-- [Build dan Deployment](#build-dan-deployment)
-- [Status Proyek](#status-proyek)
+## Fitur yang tersedia pada basis kode saat ini
 
-## Tentang Proyek
+- Antarmuka mobile-first dan responsif.
+- Pilihan layanan, brand, dan outlet.
+- Pencarian outlet berdasarkan nama/alamat dan filter wilayah.
+- Deteksi lokasi browser serta pengurutan jarak berdasarkan koordinat.
+- Katalog produk, kategori, pencarian, dan detail variasi produk.
+- Keranjang dengan penyimpanan LocalStorage.
+- Form pemesanan pickup atau pengiriman.
+- Ringkasan pesanan melalui WhatsApp.
+- Alur permintaan tiket bioskop sebagai contoh layanan tambahan.
+- Tema terang dan gelap.
+- Peta dan tautan navigasi outlet.
 
-AuraaStore menyederhanakan proses pencarian outlet dan pengiriman pesanan. Pengunjung dapat memilih brand, mencari outlet, melihat katalog, menyesuaikan produk, dan menyusun keranjang sebelum menghubungi admin.
+**Catatan status:** basis kode ini berasal dari prototipe katalog kopi dan permintaan tiket. Tidak semua bagian sudah menjadi modul universal atau panel admin. Data demo dan alur bisnis perlu disesuaikan sebelum digunakan untuk bisnis lain.
 
-Website berperan sebagai **katalog dan sarana pengajuan pesanan**. Admin tetap memeriksa ketersediaan produk, harga aktual, total pembayaran, serta proses pemesanan secara manual.
+## Tech Stack
 
-## Layanan dan Brand
+- React 18
+- TypeScript
+- Vite
+- Lucide React
+- CSS
+- Browser Geolocation API
+- LocalStorage
+- WhatsApp Click to Chat
 
-### Pesan Minuman / Makanan
-- Kopi Kenangan
-- Fore Coffee
-- TOMORO Coffee
+## Menjalankan proyek
 
-### Tiket Bioskop
-- Cinema XXI
-- CGV
-- Cinepolis
-
-Ketersediaan menu, outlet, jadwal, kursi, dan layanan dapat berbeda. Permintaan tetap perlu dikonfirmasi oleh admin.
-
-## Fitur
-
-- **Intro screen** dengan animasi suasana langit.
-- **Pilihan layanan** untuk katalog kopi/makanan dan permintaan tiket bioskop.
-- **Pilihan brand dan outlet** berdasarkan data yang tersedia di aplikasi.
-- **Pencarian outlet** berdasarkan nama atau alamat serta filter wilayah.
-- **Deteksi lokasi GPS** melalui browser, dengan pilihan manual jika izin lokasi ditolak atau tidak tersedia.
-- **Perhitungan jarak** outlet menggunakan koordinat yang tercantum pada data.
-- **Detail outlet** dengan tautan pencarian lokasi pada peta.
-- **Katalog per brand** dengan kategori, deskripsi, gambar, dan harga referensi.
-- **Kustomisasi produk** seperti ukuran, suhu, tingkat gula, es, dan catatan.
-- **Keranjang** dengan penyimpanan LocalStorage.
-- **Validasi pesanan** termasuk batas minimum pesanan dan waktu pemesanan berdasarkan jam outlet yang dicatat.
-- **Checkout WhatsApp** dengan ringkasan pesanan.
-- **Form permintaan tiket bioskop** yang mengirim detail permintaan ke admin melalui WhatsApp.
-- **Light mode dan dark mode** dengan preferensi tema tersimpan.
-- **Layout responsif** untuk perangkat mobile dan desktop.
-
-## Alur Pemesanan
-
-### Minuman / Makanan
-
-1. Pengunjung membuka AuraaStore.
-2. Pengunjung memilih layanan minuman/makanan.
-3. Pengunjung memilih Kopi Kenangan, Fore Coffee, atau TOMORO Coffee.
-4. Pengunjung mengaktifkan GPS atau mencari outlet secara manual.
-5. Pengunjung memilih outlet dan membuka katalognya.
-6. Pengunjung memilih produk, variasi, dan jumlah.
-7. Produk dimasukkan ke keranjang.
-8. Pengunjung mengisi nama serta metode pengambilan (pickup atau ojol).
-9. Website menyusun ringkasan pesanan.
-10. Pengunjung mengirim permintaan melalui WhatsApp.
-11. Admin memeriksa stok, harga, dan ketersediaan, kemudian mengonfirmasi total akhir serta pembayaran.
-
-### Tiket Bioskop
-
-1. Pengunjung memilih layanan tiket bioskop.
-2. Pengunjung mengisi jaringan bioskop, lokasi, film, tanggal, jadwal, kursi, dan jumlah tiket.
-3. Website menyusun detail permintaan.
-4. Pengunjung mengirim permintaan kepada admin melalui WhatsApp.
-5. Admin memeriksa jadwal, kursi, promo, dan harga akhir sebelum konfirmasi.
-
-**Catatan:** Mengirim pesan WhatsApp tidak berarti pesanan atau tiket telah berhasil dipesan. Konfirmasi admin tetap diperlukan.
-
-## Wilayah Target
-
-Fokus pengembangan layanan outlet adalah **Tangerang Raya**, mencakup:
-
-- **Kabupaten Tangerang:** Citra Raya, Cikupa, Pasar Kemis, Balaraja, Tigaraksa, Curug, Kelapa Dua, Rajeg, Cisauk, dan Pagedangan.
-- **Kota Tangerang:** Karawaci, Ciledug, Cipondoh, Tangerang, dan wilayah lain sesuai ketersediaan data.
-- **Kota Tangerang Selatan:** BSD City, Serpong, Pamulang, Ciputat, Pondok Aren, dan wilayah sekitarnya.
-
-Daftar tersebut merupakan cakupan target pencarian, bukan jaminan bahwa setiap brand memiliki outlet di seluruh wilayah. Outlet yang tampil mengikuti data yang tersedia di aplikasi.
-
-## Teknologi
-
-- **React 18**
-- **TypeScript**
-- **Vite**
-- **Lucide React**
-- **CSS** untuk styling dan tema
-- **Browser Geolocation API**
-- **LocalStorage** untuk preferensi tema dan keranjang
-- **WhatsApp Click to Chat** untuk pengiriman ringkasan pesanan
-- **OpenStreetMap static map preview** untuk visual lokasi berbasis koordinat
-
-## Menjalankan Secara Lokal
-
-### Persyaratan
-
-- Node.js
-- npm
-
-Periksa instalasi:
+Persyaratan: Node.js dan npm.
 
 ```bash
-node -v
-npm -v
-```
-
-### Instalasi
-
-Clone repository:
-
-```bash
-git clone https://github.com/Bagaas-ind/AuraaStore.git
-cd AuraaStore
-```
-
-Pasang dependency:
-
-```bash
+git clone https://github.com/Bagaas-ind/Jasdor-Template.git
+cd Jasdor-Template
 npm install
-```
-
-Jalankan development server:
-
-```bash
 npm run dev
 ```
 
-Buka alamat lokal yang ditampilkan Vite di terminal (umumnya `http://localhost:5173`).
+Vite akan menampilkan alamat development server di terminal.
 
-## Konfigurasi
+Build production:
 
-Pengaturan bisnis berada di:
+```bash
+npm run build
+npm run preview
+```
 
-`src/data/config.ts`
+## Konfigurasi bisnis
 
-Contoh:
+Konfigurasi dasar tersedia di `src/data/config.ts`:
 
 ```ts
 export const STORE_CONFIG = {
-  businessName: 'AuraaStore',
-  whatsappNumber: '',
+  businessName: 'Nama Bisnis',
+  whatsappNumber: '62812xxxxxxxx',
   whatsappChannelUrl: '',
   minimumOrder: 2,
   closingBufferMinutes: 30,
@@ -164,78 +72,58 @@ export const STORE_CONFIG = {
 }
 ```
 
-| Pengaturan | Keterangan |
-| --- | --- |
-| `businessName` | Nama layanan yang digunakan pada pesan WhatsApp. |
-| `whatsappNumber` | Nomor WhatsApp admin dengan format internasional tanpa tanda `+`, misalnya `62812xxxxxxxx`. Biarkan kosong sampai nomor admin tersedia. |
-| `whatsappChannelUrl` | Tautan saluran WhatsApp jika digunakan. |
-| `minimumOrder` | Jumlah minimum item dalam satu pesanan. Nilai awal: 2. |
-| `closingBufferMinutes` | Batas waktu pemesanan sebelum outlet tutup. Nilai awal: 30 menit. |
-| `timezone` | Zona waktu operasional. |
+Ganti nomor WhatsApp dengan nomor admin yang benar dalam format internasional tanpa tanda `+`. Jangan gunakan nomor contoh untuk menerima pesanan nyata.
 
-Jika `whatsappNumber` masih kosong, checkout akan menampilkan pemberitahuan dan tidak membuka percakapan WhatsApp.
+## Mengubah data katalog dan outlet
 
-## Data dan Batasan
+- `src/data/config.ts` — identitas dan pengaturan dasar bisnis.
+- `src/data/outlets.ts` — brand, outlet, alamat, koordinat, dan jam operasional.
+- `src/data/menus.ts` — katalog, kategori, harga, deskripsi, dan gambar.
+- `src/App.tsx` — alur antarmuka dan interaksi utama.
+- `src/style.css` — tampilan, layout, dan tema.
 
-Data aplikasi dikelola di:
+Pastikan semua nama outlet, alamat, koordinat, harga, jam operasional, foto, dan ketersediaan telah diverifikasi sebelum dipublikasikan. Data statis bukan data real-time.
 
-- `src/data/outlets.ts` — daftar outlet, alamat, koordinat, jam operasional, dan informasi peta.
-- `src/data/menus.ts` — katalog produk, kategori, harga referensi, gambar, dan sumber menu.
-- `src/data/config.ts` — konfigurasi layanan.
+## Alur pemesanan
 
-Hal-hal yang perlu diperhatikan sebelum penggunaan publik:
+1. Pengunjung memilih layanan atau brand.
+2. Pengunjung memilih wilayah dan outlet, atau mengizinkan akses lokasi.
+3. Pengunjung memilih produk dan variasinya.
+4. Produk dimasukkan ke keranjang.
+5. Pengunjung mengisi identitas dan metode pengambilan/pengiriman.
+6. Website menyusun ringkasan pesanan.
+7. Pengunjung mengirim permintaan melalui WhatsApp.
+8. Admin memeriksa ketersediaan, harga akhir, ongkir, dan pembayaran secara manual.
 
-1. **Outlet:** data yang tersedia merupakan daftar awal. Periksa kembali nama, alamat, keberadaan gerai, koordinat, dan jam operasional kepada sumber resmi atau admin sebelum menerima pesanan.
-2. **Cakupan wilayah:** wilayah target tidak berarti seluruh kecamatan sudah memiliki outlet terdaftar. Outlet yang belum tersedia atau belum diverifikasi tidak boleh dianggap tersedia.
-3. **Koordinat dan jarak:** jarak hanya dapat dihitung untuk outlet yang memiliki koordinat. Hasil perhitungan bergantung pada ketepatan koordinat sumber.
-4. **Jam operasional:** status buka/tutup dihitung dari jam statis dalam data aplikasi, bukan status operasional atau stok secara real-time.
-5. **Harga dan menu:** harga dapat berbeda menurut outlet, kanal pemesanan, ukuran, dan periode promo. Harga di katalog adalah referensi dan wajib dikonfirmasi admin.
-6. **Gambar:** sebagian gambar produk bersifat ilustratif dari Unsplash, bukan foto resmi produk. Visual peta bukan foto fasad outlet.
-7. **Stok dan pembayaran:** aplikasi tidak terhubung ke inventori, kasir, atau payment gateway brand. Pengecekan stok, harga final, pembayaran, dan pemesanan dilakukan manual oleh admin.
-8. **GPS:** akses lokasi memerlukan izin pengguna dan umumnya hanya tersedia pada HTTPS atau localhost.
-9. **WhatsApp:** checkout membutuhkan nomor admin yang valid dan telah diatur di konfigurasi.
-
-## Build dan Preview Production
-
-Buat build:
-
-```bash
-npm run build
-```
-
-Jalankan preview hasil build:
-
-```bash
-npm run preview
-```
-
-Hasil build Vite berada di direktori `dist/`.
+Mengirim pesan WhatsApp bukan bukti bahwa pesanan telah diterima atau dibayar. Template ini tidak menyediakan integrasi inventori atau payment gateway secara bawaan.
 
 ## Deployment
 
-### Vercel
-
-1. Import repository `Bagaas-ind/AuraaStore` ke Vercel.
-2. Pilih framework preset **Vite**.
-3. Build command: `npm run build`.
-4. Output directory: `dist`.
-5. Deploy.
-
-### Netlify
-
-Import repository ke Netlify. Konfigurasi build dapat menggunakan:
+Dapat di-deploy ke layanan hosting statis yang mendukung Vite, misalnya Vercel atau Netlify.
 
 - Build command: `npm run build`
-- Publish directory: `dist`
+- Output directory: `dist`
 
-Periksa juga konfigurasi yang tersedia pada `netlify.toml`.
+## Roadmap pengembangan
 
-## Status Proyek
+- [ ] Memisahkan konfigurasi bisnis dari komponen UI.
+- [ ] Menyediakan sistem kategori layanan dan brand yang benar-benar dinamis.
+- [ ] Membuat panel admin untuk katalog, outlet, harga, dan pesanan.
+- [ ] Menambahkan validasi data outlet dan status operasional.
+- [ ] Menambahkan dokumentasi konfigurasi untuk berbagai jenis bisnis.
+- [ ] Menyediakan contoh konfigurasi selain bisnis kopi.
+- [ ] Menambahkan pengujian otomatis untuk alur keranjang dan checkout.
 
-AuraaStore merupakan proyek yang sedang dikembangkan. Fitur yang tercantum menjelaskan alur dan implementasi pada source code, tetapi bukan jaminan integrasi real-time dengan brand atau outlet.
+Roadmap bukan klaim bahwa fitur tersebut sudah tersedia.
 
-Sebelum dipakai untuk transaksi nyata, lakukan pengujian menyeluruh dan verifikasi data outlet, menu, harga, gambar, jam operasional, serta nomor WhatsApp admin.
+## Kontribusi
+
+Pull request dan issue dipersilakan. Jelaskan perubahan, langkah pengujian, dan sertakan screenshot jika mengubah tampilan.
+
+## Lisensi
+
+Lisensi proyek perlu ditetapkan sebelum penggunaan ulang atau distribusi. Sampai file lisensi tersedia, jangan menganggap repository ini telah memberikan izin penggunaan ulang tanpa batas.
 
 ---
 
-Dikembangkan oleh **[Bagaas-ind](https://github.com/Bagaas-ind)**.
+Dikembangkan oleh [Bagaas-ind](https://github.com/Bagaas-ind).
