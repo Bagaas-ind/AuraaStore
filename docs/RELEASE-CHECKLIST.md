@@ -23,10 +23,10 @@ Use this checklist before tagging a public release or deploying a customized bus
 - [ ] Test product options, cart persistence, quantity changes, and empty cart.
 - [ ] Test pickup and delivery validation.
 - [ ] Test WhatsApp message content and destination on a real device.
-- [ ] Admin process for price, stock, payment, cancellation, and fulfillment is documented.
+- [ ] Admin process for price, stock, accepted payment methods, cancellation, and fulfillment is documented. Payment instructions are sent manually after order confirmation; no gateway is expected.
 
 ## Production boundary
-- [ ] Do not advertise real-time outlet data, live stock, online payment, admin dashboard, or automated fulfillment unless implemented and tested.
+- [ ] Do not advertise real-time outlet data, live stock, automated online payment, admin dashboard, or automated fulfillment unless implemented and tested.
 - [ ] Add a trusted backend before storing customer accounts, orders, payment state, or provider credentials.
 - [ ] Add privacy policy, terms, retention policy, and refund policy for the business.
 - [ ] Confirm brand names, logos, photos, and outlet data may legally be used.
