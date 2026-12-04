@@ -1,47 +1,36 @@
 # Panduan Kustomisasi JasDor
 
-Panduan ini menjelaskan cara mengganti data demo menjadi data bisnis milikmu. JasDor saat ini memakai data statis di frontend.
+JasDor memakai data statis di frontend. Ikuti checklist sebelum memakai template untuk bisnis sungguhan.
 
-## Checklist sebelum dipublikasikan
-
+## Checklist publikasi
 - [ ] Ganti nama bisnis dan nomor WhatsApp.
-- [ ] Ganti daftar brand/layanan dan wilayah.
-- [ ] Verifikasi alamat, koordinat, jam buka, dan status setiap outlet.
-- [ ] Ganti katalog, varian, gambar, dan harga dengan data yang benar.
+- [ ] Ganti layanan/brand dan wilayah.
+- [ ] Verifikasi alamat, koordinat, jam operasional, dan status outlet.
+- [ ] Ganti katalog, varian, gambar, dan harga.
 - [ ] Hapus konten demo yang tidak digunakan.
-- [ ] Uji layout pada layar ponsel dan desktop.
-- [ ] Uji pencarian outlet, pemilihan outlet, variasi produk, keranjang, dan checkout.
-- [ ] Pastikan pesan WhatsApp terkirim ke nomor bisnis yang benar.
-- [ ] Jelaskan kepada pelanggan bahwa harga/stok masih perlu konfirmasi jika belum memakai integrasi backend.
+- [ ] Uji mobile dan desktop, outlet, variasi produk, keranjang, dan checkout.
+- [ ] Pastikan WhatsApp menuju nomor bisnis yang benar.
+- [ ] Beri tahu pelanggan harga/stok perlu konfirmasi jika belum memakai backend/provider.
 
-## File yang perlu diedit
+## File utama
 
-| File | Tanggung jawab |
+| File | Fungsi |
 |---|---|
 | `src/data/config.ts` | Nama bisnis, WhatsApp, minimum order, buffer tutup |
 | `src/data/outlets.ts` | Tipe brand/wilayah dan daftar outlet |
 | `src/data/menus.ts` | Produk, kategori, harga, gambar |
-| `src/App.tsx` | Alur halaman dan interaksi |
-| `src/style.css` | Desain visual, responsive, dark mode |
+| `src/App.tsx` | Halaman dan interaksi |
+| `src/style.css` | Tampilan dan responsive |
+| `src/domain/pricing.ts` | Perhitungan harga |
 
-## Mengganti nomor WhatsApp
+## Outlet dan lokasi
+Setiap outlet memerlukan ID unik, brand, region, nama, alamat, jam buka/tutup, map query, dan gambar. Koordinat diperlukan untuk hitung jarak GPS. Outlet tanpa koordinat tetap bisa dipilih manual tetapi tidak memperoleh jarak GPS. Jangan menyebut data statis sebagai status real-time.
 
-Gunakan format internasional tanpa tanda plus, spasi, atau strip. Contoh format: `62812...`. Jangan commit nomor pribadi jika repository akan dipakai sebagai template publik; gunakan placeholder sampai pemilik bisnis mengatur nomor sendiri.
+## Katalog dan harga
+Harga disimpan sebagai angka rupiah di `src/data/menus.ts`. Verifikasi harga, varian, dan ketersediaan untuk outlet terkait. Harga dapat berubah antar-outlet, promosi, ukuran, dan waktu.
 
-## Data outlet
+## WhatsApp checkout
+Website menyusun pesan dari keranjang dan membuka WhatsApp Click to Chat. Admin masih perlu memeriksa stok, total akhir, dan pembayaran. Website tidak mengetahui apakah pesan dibaca atau order diproses.
 
-Setiap outlet menggunakan identitas unik (`id`), brand, region, nama, alamat, jam buka/tutup, map query, dan gambar. Koordinat diperlukan untuk perhitungan jarak. Data tanpa koordinat tetap dapat dicari secara manual, tetapi tidak dapat diberi jarak GPS.
-
-Jangan menyalin titik koordinat dari outlet yang berbeda. Jangan mengklaim jam operasional atau status buka sebagai real-time karena data saat ini disimpan statis.
-
-## Data produk dan harga
-
-Harga katalog saat ini disimpan sebagai angka rupiah di `src/data/menus.ts`. Pastikan setiap harga diberi sumber dan tanggal verifikasi di proses pengelolaan data bisnismu. Harga satu brand dapat berbeda antar-outlet, ukuran, promosi, dan waktu. Model katalog statis belum cukup untuk menjamin harga final.
-
-## Integrasi WhatsApp
-
-Checkout membangun pesan teks dari keranjang dan membuka WhatsApp melalui Click to Chat. Admin masih harus memeriksa ketersediaan, total akhir, dan pembayaran. Website tidak mengetahui apakah pesan benar-benar dikirim atau dibaca.
-
-## Batasan keamanan
-
-Jangan menaruh API key, token provider, secret payment gateway, atau kredensial admin di source frontend. Integrasi produksi memerlukan backend, validasi server-side, autentikasi, dan penyimpanan secret di environment server.
+## Keamanan
+Jangan menaruh API key, token provider, secret payment gateway, atau kredensial admin di frontend. Integrasi produksi memerlukan backend, validasi server-side, autentikasi, dan penyimpanan secret di environment server.
