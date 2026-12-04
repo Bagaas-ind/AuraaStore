@@ -1,9 +1,17 @@
 import type { Brand } from './outlets'
 export type MenuItem = { id:string; brand:Brand; name:string; category:string; price:number; description:string; image:string; sourceUrl?:string; popular?:boolean }
 const drinkArt = (name:string, category:string) => {
+  // Gunakan foto minuman dalam gelas/cup, bukan ilustrasi biji kopi atau foto makanan.
+  // Variasi foto dibagi agar kartu katalog tidak terlihat memakai satu gambar berulang.
   const n=name.toLowerCase();
-  const photo = category==='Makanan' ? 'photo-1555507036-ab1f4038808a' : n.includes('matcha') ? 'photo-1515823064-d6e0c04616a7' : (n.includes('choco')||n.includes('milo')) ? 'photo-1517701604599-bb29b565090c' : n.includes('americano') ? 'photo-1517701550927-30cf4ba1dba5' : (n.includes('aren')||n.includes('latte')||n.includes('butterscotch')) ? 'photo-1461023058943-07fcbe16d735' : 'photo-1509042239860-f550ce710b93';
-  return 'https://images.unsplash.com/'+photo+'?auto=format&fit=crop&w=900&q=85';
+  const cupPhotos = category==='Makanan'
+    ? ['photo-1555507036-ab1f4038808a']
+    : n.includes('matcha') ? ['photo-1515823064-d6e0c04616a7','photo-1517701604599-bb29b565090c']
+    : (n.includes('choco')||n.includes('milo')||n.includes('taro')) ? ['photo-1517701604599-bb29b565090c','photo-1461023058943-07fcbe16d735']
+    : n.includes('americano') ? ['photo-1509042239860-f550ce710b93','photo-1517701550927-30cf4ba1dba5']
+    : ['photo-1461023058943-07fcbe16d735','photo-1509042239860-f550ce710b93','photo-1517701604599-bb29b565090c'];
+  const index = [...name].reduce((sum,char)=>sum+char.charCodeAt(0),0) % cupPhotos.length;
+  return 'https://images.unsplash.com/'+cupPhotos[index]+'?auto=format&fit=crop&w=900&q=85';
 };
 export const MENU_SOURCES = { 'Kopi Kenangan': 'https://kenanganglobal.com/id/menu', 'Fore Coffee': 'https://fore.coffee/menu/', 'Tomoro Coffee': 'https://tomoro-coffee.com/' } as const;
 export const MENUS: MenuItem[] = [
