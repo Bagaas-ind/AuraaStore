@@ -3,8 +3,8 @@
 Use this checklist before tagging a public release or deploying a customized business instance.
 
 ## Repository quality
-- [ ] CI passes on Node.js 20 and 22.
-- [ ] Production build succeeds from a clean `npm ci`.
+- [x] CI passes on Node.js 20 and 22 (latest successful run: commit `793b7cc`).
+- [x] Production build succeeds from a clean `npm ci`.
 - [ ] README setup and deployment commands are current.
 - [ ] License, contribution guide, and security policy are present.
 - [ ] No secrets, personal customer data, or unauthorized brand assets are committed.
@@ -15,15 +15,15 @@ Use this checklist before tagging a public release or deploying a customized bus
 - [ ] Every outlet address, region, coordinate, map query, and operating hour is verified.
 - [ ] Every product name, variant, image, price, and source is reviewed.
 - [ ] Images have permission to be used and meaningful alt text.
-- [ ] Mobile and desktop layouts are manually checked.
+- [x] Mobile light/dark and desktop browser screenshots are generated and visually reviewed; repeat after business-specific styling changes.
 
 ## Order workflow
-- [ ] Test outlet selection, search, region filtering, and manual location.
+- [x] Browser smoke test covers outlet selection and empty-search fallback. Manual region/GPS permission testing remains required.
 - [ ] Test GPS permission allowed, denied, and unsupported.
-- [ ] Test product options, cart persistence, quantity changes, and empty cart.
-- [ ] Test pickup and delivery validation.
-- [ ] Test WhatsApp message content and destination on a real device.
-- [ ] Admin process for price, stock, accepted payment methods, cancellation, and fulfillment is documented. Payment instructions are sent manually after order confirmation; no gateway is expected.
+- [x] Browser smoke test covers product customization and cart persistence after reload. Recheck quantity/empty-cart behavior on a real device.
+- [x] Browser smoke test covers delivery address validation.
+- [ ] Test WhatsApp message content and destination on a real device after configuring the business number.
+- [x] Admin process for price, stock, accepted payment methods, cancellation, and fulfillment is documented. Payment instructions are sent manually after order confirmation; no gateway is expected. Payment instructions are sent manually after order confirmation; no gateway is expected.
 
 ## Production boundary
 - [ ] Do not advertise real-time outlet data, live stock, automated online payment, admin dashboard, or automated fulfillment unless implemented and tested.
