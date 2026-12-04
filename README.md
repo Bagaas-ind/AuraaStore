@@ -89,7 +89,8 @@ Dapat di-deploy ke Vercel, Netlify, atau static hosting Vite.
 
 | Setting | Value |
 |---|---|
-| Install | `npm install` |
+| Install | `npm ci` |
+| Test | `npm test` |
 | Build | `npm run build` |
 | Output | `dist` |
 
@@ -114,12 +115,14 @@ This repository is a reusable frontend starter, not a turnkey production orderin
 
 JasDor adalah **frontend starter/prototype yang dapat dikustomisasi**, bukan sistem order SaaS siap produksi.
 
-- [ ] Pisahkan konfigurasi bisnis dan UI sepenuhnya.
+- [x] Buat daftar brand dan wilayah dinamis dari dataset.
+- [ ] Pisahkan seluruh konfigurasi bisnis dari komponen UI.
 - [ ] Tambahkan backend API, database, dan autentikasi admin.
 - [ ] Tambahkan dashboard pengelolaan outlet, katalog, stok, dan pesanan.
 - [ ] Integrasikan payment gateway dengan verifikasi server-side.
 - [ ] Integrasikan supplier melalui API resmi jika akses tersedia.
-- [ ] Tambahkan test otomatis untuk keranjang, checkout, dan pricing.
+- [x] Tambahkan test otomatis untuk pricing domain.
+- [ ] Tambahkan test interaksi UI untuk keranjang, checkout, dan outlet.
 - [ ] Tambahkan screenshot demo yang tervalidasi.
 
 Roadmap bukan klaim fitur sudah tersedia. Issue dan PR dipersilakan; baca [CONTRIBUTING.md](CONTRIBUTING.md).
