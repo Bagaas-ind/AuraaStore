@@ -1,45 +1,33 @@
 # JasDor Template
 
-**Open-source website template untuk bisnis jasa order di Indonesia.**
+**Open-source starter kit untuk website jasa order, katalog lokal, dan pemesanan berbasis outlet di Indonesia.**
 
-JasDor adalah fondasi website pemesanan yang dapat dikustomisasi untuk bisnis dengan katalog produk, banyak outlet, pemilihan lokasi, keranjang, dan pengajuan pesanan melalui WhatsApp.
+JasDor menyediakan contoh alur pelanggan dari memilih layanan dan outlet, menjelajahi katalog, menyesuaikan produk, hingga mengirim permintaan pesanan melalui WhatsApp. Gunakan sebagai fondasi, lalu ganti identitas, data, katalog, dan aturan bisnis sesuai kebutuhan.
 
-> Proyek ini adalah template independen. Bukan platform resmi, bukan layanan transaksi otomatis, dan tidak berafiliasi dengan brand pihak ketiga yang mungkin digunakan sebagai data demonstrasi.
+> **Demo independen.** Brand, outlet, menu, harga, gambar, dan bioskop dalam repository adalah data contoh. JasDor bukan aplikasi resmi dan tidak berafiliasi dengan brand pihak ketiga. Data contoh tidak dijamin selalu akurat atau tersedia.
 
-## Tujuan
+## Fitur yang sudah ada
 
-Menyediakan source code awal agar developer dapat membangun website jasa order untuk kedai, toko, bisnis makanan-minuman, layanan lokal, dan usaha lain yang membutuhkan katalog serta alur pemesanan.
+| Area | Kemampuan |
+|---|---|
+| UI | Mobile-first, responsif, tema terang/gelap, intro loader |
+| Outlet | Filter wilayah, pencarian, detail, peta, Google Maps |
+| Lokasi | GPS setelah tindakan pengguna dan hitung jarak jika koordinat tersedia |
+| Katalog | Kategori, pencarian, gambar, favorit, variasi produk |
+| Keranjang | Tambah/kurangi item, LocalStorage |
+| Checkout | Pickup/pengiriman, catatan, validasi dasar, ringkasan WhatsApp |
+| Contoh layanan tambahan | Form permintaan tiket bioskop dengan konfirmasi manual |
+| Pricing domain | Perhitungan modal, voucher, biaya, margin, dan validasi quote |
 
-## Fitur yang tersedia pada basis kode saat ini
+**Belum tersedia:** backend produksi, database, akun/admin dashboard, inventori real-time, payment gateway, sinkronisasi harga supplier, dan pemrosesan order otomatis. Jangan memasarkan hal tersebut sebagai fitur aktif.
 
-- Antarmuka mobile-first dan responsif.
-- Pilihan layanan, brand, dan outlet.
-- Pencarian outlet berdasarkan nama/alamat dan filter wilayah.
-- Deteksi lokasi browser serta pengurutan jarak berdasarkan koordinat.
-- Katalog produk, kategori, pencarian, dan detail variasi produk.
-- Keranjang dengan penyimpanan LocalStorage.
-- Form pemesanan pickup atau pengiriman.
-- Ringkasan pesanan melalui WhatsApp.
-- Alur permintaan tiket bioskop sebagai contoh layanan tambahan.
-- Tema terang dan gelap.
-- Peta dan tautan navigasi outlet.
+## Tech stack
 
-**Catatan status:** basis kode ini berasal dari prototipe katalog kopi dan permintaan tiket. Tidak semua bagian sudah menjadi modul universal atau panel admin. Data demo dan alur bisnis perlu disesuaikan sebelum digunakan untuk bisnis lain.
+React 18 · TypeScript · Vite 6 · Lucide React · CSS · Geolocation API · LocalStorage · WhatsApp Click to Chat.
 
-## Tech Stack
+## Mulai cepat
 
-- React 18
-- TypeScript
-- Vite
-- Lucide React
-- CSS
-- Browser Geolocation API
-- LocalStorage
-- WhatsApp Click to Chat
-
-## Menjalankan proyek
-
-Persyaratan: Node.js dan npm.
+Persyaratan: Node.js LTS dan npm.
 
 ```bash
 git clone https://github.com/Bagaas-ind/Jasdor-Template.git
@@ -48,104 +36,86 @@ npm install
 npm run dev
 ```
 
-Vite akan menampilkan alamat development server di terminal.
+Build production: `npm run build`; preview: `npm run preview`.
 
-Build production:
+## Kustomisasi bisnis
 
-```bash
-npm run build
-npm run preview
-```
+1. **Identitas & WhatsApp:** edit `src/data/config.ts`. Ganti nomor admin ke format internasional tanpa tanda plus. Jangan commit nomor pribadi jika repository akan dipakai publik.
+2. **Wilayah & outlet:** edit `src/data/outlets.ts`. Verifikasi nama, alamat, koordinat, jam buka, map query, dan gambar.
+3. **Katalog & harga:** edit `src/data/menus.ts`. Ganti nama, kategori, deskripsi, harga, sumber, dan gambar.
+4. **Alur UI:** edit `src/App.tsx`.
+5. **Tampilan:** edit `src/style.css`.
 
-## Konfigurasi bisnis
+Panduan lengkap: [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md).
 
-Konfigurasi dasar tersedia di `src/data/config.ts`:
+## Alur pelanggan saat ini
 
-```ts
-export const STORE_CONFIG = {
-  businessName: 'Nama Bisnis',
-  whatsappNumber: '62812xxxxxxxx',
-  whatsappChannelUrl: '',
-  minimumOrder: 2,
-  closingBufferMinutes: 30,
-  timezone: 'Asia/Jakarta',
-}
-```
+1. Pilih layanan/brand.
+2. Pilih wilayah atau gunakan GPS.
+3. Pilih outlet dari data statis.
+4. Pilih produk dan variasi.
+5. Tambahkan produk ke keranjang.
+6. Isi nama, metode pengambilan/pengiriman, dan catatan.
+7. Kirim ringkasan melalui WhatsApp.
+8. Admin memeriksa stok, harga akhir, ongkir, dan pembayaran secara manual.
 
-Ganti nomor WhatsApp dengan nomor admin yang benar dalam format internasional tanpa tanda `+`. Jangan gunakan nomor contoh untuk menerima pesanan nyata.
+WhatsApp checkout adalah pengiriman permintaan, bukan bukti pesanan diterima/dibayar atau order otomatis ke aplikasi brand.
 
-## Mengubah data katalog dan outlet
+## Harga, voucher, dan provider
 
-- `src/data/config.ts` — identitas dan pengaturan dasar bisnis.
-- `src/data/outlets.ts` — brand, outlet, alamat, koordinat, dan jam operasional.
-- `src/data/menus.ts` — katalog, kategori, harga, deskripsi, dan gambar.
-- `src/App.tsx` — alur antarmuka dan interaksi utama.
-- `src/style.css` — tampilan, layout, dan tema.
-
-Pastikan semua nama outlet, alamat, koordinat, harga, jam operasional, foto, dan ketersediaan telah diverifikasi sebelum dipublikasikan. Data statis bukan data real-time.
-
-## Alur pemesanan
-
-1. Pengunjung memilih layanan atau brand.
-2. Pengunjung memilih wilayah dan outlet, atau mengizinkan akses lokasi.
-3. Pengunjung memilih produk dan variasinya.
-4. Produk dimasukkan ke keranjang.
-5. Pengunjung mengisi identitas dan metode pengambilan/pengiriman.
-6. Website menyusun ringkasan pesanan.
-7. Pengunjung mengirim permintaan melalui WhatsApp.
-8. Admin memeriksa ketersediaan, harga akhir, ongkir, dan pembayaran secara manual.
-
-Mengirim pesan WhatsApp bukan bukti bahwa pesanan telah diterima atau dibayar. Template ini tidak menyediakan integrasi inventori atau payment gateway secara bawaan.
-
-## Model harga, voucher, dan keuntungan
-
-JasDor memisahkan **harga modal**, **diskon voucher**, **biaya voucher**, **biaya layanan**, **harga jual**, dan **keuntungan**. Perhitungan domain tersedia di `src/domain/pricing.ts`.
-
-Rumus dasar:
+Rumus fondasi pricing:
 
 ```text
 Modal bersih = harga modal - diskon voucher + biaya voucher + biaya layanan
 Keuntungan   = harga jual - modal bersih
 ```
 
-Harga dapat diatur per kombinasi outlet, produk, dan variasi. Margin dapat berupa nominal tetap atau persentase. Jika harga modal belum diketahui, sistem tidak boleh mengarang angka keuntungan.
-
 Dokumentasi:
 - [Pricing Engine](docs/PRICING-ENGINE.md)
 - [Supplier Provider Integration](docs/PROVIDER-INTEGRATION.md)
-- [Provider API Access Request (Flappyyu / provider lain)](docs/PROVIDER-ACCESS-REQUEST.md)
+- [Provider API Access Request](docs/PROVIDER-ACCESS-REQUEST.md)
 
-**Batasan saat ini:** repository masih berupa frontend Vite dengan katalog statis dan checkout WhatsApp. Modul pricing adalah fondasi perhitungan, belum terhubung ke database/backend, dashboard admin, atau API supplier. Belum ada sinkronisasi harga real-time. Harga katalog saat ini tetap harus dianggap estimasi sampai diverifikasi admin.
-
-Untuk sinkronisasi otomatis diperlukan backend tepercaya, database, autentikasi admin, audit log, dan API supplier resmi/berizin. Jangan menyimpan API key di frontend atau variabel `VITE_*`.
+Sinkronisasi harga dan order otomatis hanya dapat dibuat dengan API/akses integrasi resmi dari supplier. Kredensial wajib berada di backend, bukan browser atau variabel `VITE_*`. Repository ini belum terhubung ke provider.
 
 ## Deployment
 
-Dapat di-deploy ke layanan hosting statis yang mendukung Vite, misalnya Vercel atau Netlify.
+Dapat di-deploy ke Vercel, Netlify, atau static hosting Vite.
 
-- Build command: `npm run build`
-- Output directory: `dist`
+| Setting | Value |
+|---|---|
+| Install | `npm install` |
+| Build | `npm run build` |
+| Output | `dist` |
 
-## Roadmap pengembangan
+## Struktur inti
 
-- [ ] Memisahkan konfigurasi bisnis dari komponen UI.
-- [ ] Menyediakan sistem kategori layanan dan brand yang benar-benar dinamis.
-- [ ] Membuat panel admin untuk katalog, outlet, harga, dan pesanan.
-- [ ] Menambahkan validasi data outlet dan status operasional.
-- [ ] Menambahkan dokumentasi konfigurasi untuk berbagai jenis bisnis.
-- [ ] Menyediakan contoh konfigurasi selain bisnis kopi.
-- [ ] Menambahkan pengujian otomatis untuk alur keranjang dan checkout.
+```text
+src/data/config.ts       # Konfigurasi bisnis
+src/data/outlets.ts      # Outlet demo
+src/data/menus.ts        # Katalog demo
+src/domain/pricing.ts    # Kalkulasi harga
+src/domain/pricing-provider.ts # Kontrak provider
+src/App.tsx              # UI dan alur
+src/style.css            # Styling
+docs/                    # Panduan teknis
+```
 
-Roadmap bukan klaim bahwa fitur tersebut sudah tersedia.
+## Status & roadmap
 
-## Kontribusi
+JasDor adalah **frontend starter/prototype yang dapat dikustomisasi**, bukan sistem order SaaS siap produksi.
 
-Pull request dan issue dipersilakan. Jelaskan perubahan, langkah pengujian, dan sertakan screenshot jika mengubah tampilan.
+- [ ] Pisahkan konfigurasi bisnis dan UI sepenuhnya.
+- [ ] Tambahkan backend API, database, dan autentikasi admin.
+- [ ] Tambahkan dashboard pengelolaan outlet, katalog, stok, dan pesanan.
+- [ ] Integrasikan payment gateway dengan verifikasi server-side.
+- [ ] Integrasikan supplier melalui API resmi jika akses tersedia.
+- [ ] Tambahkan test otomatis untuk keranjang, checkout, dan pricing.
+- [ ] Tambahkan screenshot demo yang tervalidasi.
+
+Roadmap bukan klaim fitur sudah tersedia. Issue dan PR dipersilakan; baca [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lisensi
 
-Lisensi proyek perlu ditetapkan sebelum penggunaan ulang atau distribusi. Sampai file lisensi tersedia, jangan menganggap repository ini telah memberikan izin penggunaan ulang tanpa batas.
+Kode dirilis di bawah [MIT License](LICENSE). Nama, logo, gambar, dan merek pihak ketiga tetap milik pemiliknya dan tidak otomatis dilisensikan oleh lisensi kode.
 
----
-
-Dikembangkan oleh [Bagaas-ind](https://github.com/Bagaas-ind).
+Dibuat oleh [Bagaas-ind](https://github.com/Bagaas-ind). Jika bermanfaat, berikan ⭐ pada repository.
