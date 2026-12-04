@@ -76,7 +76,7 @@ export default function App(){
   const checkout=()=>{
     if(!customer.trim()){notify('Isi nama pemesan terlebih dahulu');return}
     if(pickup==='Dikirim ojol'&&!deliveryAddress.trim()){notify('Isi alamat pengiriman untuk pesanan ojol');return}
-    if(!STORE_CONFIG.whatsappNumber.trim()){notify('Nomor WhatsApp Admin belum dikonfigurasi. Hubungi Admin JasDor.');return}
+    const whatsappUrl=buildWhatsAppUrl(STORE_CONFIG.whatsappNumber, '');if(!whatsappUrl){notify('Atur nomor WhatsApp Admin yang valid (format internasional, contoh 62812xxxx).');return}
     if(!selected){notify('Pilih outlet terlebih dahulu');setTab('outlets');return}
     if(totalQty<STORE_CONFIG.minimumOrder){notify(`Minimal pesanan ${STORE_CONFIG.minimumOrder} item`);return}
     
