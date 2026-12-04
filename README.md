@@ -38,7 +38,7 @@ npm ci
 npm run dev
 ```
 
-Jalankan pemeriksaan pricing: `npm test`. Build production: `npm run build`; preview: `npm run preview`. Gunakan `npm ci` agar instalasi mengikuti lockfile.
+Jalankan seluruh unit test pricing, WhatsApp, dan integritas data: `npm test`. Build production: `npm run build`; preview: `npm run preview`. Gunakan `npm ci` agar instalasi mengikuti lockfile.
 
 ## Kustomisasi bisnis
 
@@ -97,7 +97,7 @@ Dapat di-deploy ke Vercel, Netlify, atau static hosting Vite.
 ## Struktur inti
 
 ```text
-src/data/config.ts       # Konfigurasi bisnis
+src/data/config.ts       # Konfigurasi bisnis dan pilihan UI
 src/data/outlets.ts      # Outlet demo
 src/data/menus.ts        # Katalog demo
 src/domain/pricing.ts    # Kalkulasi harga
@@ -116,14 +116,14 @@ This repository is a reusable frontend starter, not a turnkey production orderin
 JasDor adalah **frontend starter/prototype yang dapat dikustomisasi**, bukan sistem order SaaS siap produksi.
 
 - [x] Buat daftar brand dan wilayah dinamis dari dataset.
-- [ ] Pisahkan seluruh konfigurasi bisnis dari komponen UI.
+- [x] Pisahkan konfigurasi bisnis, opsi kategori, pickup, bioskop, dan storage key dari komponen UI.
 - [ ] Tambahkan backend API, database, dan autentikasi admin.
 - [ ] Tambahkan dashboard pengelolaan outlet, katalog, stok, dan pesanan.
 - [ ] Integrasikan supplier melalui API resmi jika akses tersedia.
 - [x] Tambahkan test otomatis untuk pricing domain.
 - [x] Tambahkan test unit untuk pembentukan tautan WhatsApp dan validasi nomor admin.
 - [ ] Tambahkan test interaksi UI untuk keranjang, checkout, dan outlet.
-- [ ] Tambahkan screenshot demo yang tervalidasi.
+- [ ] Jalankan browser smoke test dan tinjau screenshot hasil CI.
 
 Roadmap bukan klaim fitur sudah tersedia. Issue dan PR dipersilakan; baca [CONTRIBUTING.md](CONTRIBUTING.md).
 
