@@ -20,8 +20,10 @@ try {
   await mkdir('artifacts', { recursive: true })
   await page.screenshot({ path: 'artifacts/jasdor-mobile.png', fullPage: true })
 
-  await page.getByRole('button', { name: /^Pilih outlet$/ }).first().click()
-  await page.getByRole('heading', { name: /Menu di outlet pilihanmu/ }).waitFor()
+  await page.locator('.outlet-card .select-outlet').first().click()
+  await page.screenshot({ path: 'artifacts/jasdor-after-outlet-selection.png', fullPage: true })
+  await page.locator('.selected-outlet-banner').waitFor({ state: 'visible', timeout: 15000 })
+  await page.getByRole('heading', { name: /Menu di outlet pilihanmu/ }).waitFor({ timeout: 15000 })
   await page.getByRole('button', { name: /Tambah .* ke keranjang/ }).first().click()
   await page.getByRole('button', { name: /Tambah ke keranjang/ }).click()
   await page.reload()
