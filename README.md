@@ -21,7 +21,7 @@ JasDor menyediakan contoh alur pelanggan dari memilih layanan dan outlet, menjel
 | Contoh layanan tambahan | Form permintaan tiket bioskop dengan konfirmasi manual |
 | Pricing domain | Perhitungan modal, voucher, biaya, margin, dan validasi quote |
 
-**Belum tersedia:** backend produksi, database, akun/admin dashboard, inventori real-time, payment gateway, sinkronisasi harga supplier, dan pemrosesan order otomatis. Jangan memasarkan hal tersebut sebagai fitur aktif.
+**Belum tersedia:** backend produksi, database, akun/admin dashboard, inventori real-time, sinkronisasi harga supplier, dan pemrosesan order otomatis. Pembayaran dilakukan di luar website setelah admin mengonfirmasi pesanan; template ini memang tidak membutuhkan payment gateway. Jangan memasarkan hal tersebut sebagai fitur aktif.
 
 ## Tech stack
 
@@ -63,9 +63,9 @@ JasDor tetap dapat dipakai tanpa API brand. Tambahkan outlet yang sudah kamu ver
 5. Tambahkan produk ke keranjang.
 6. Isi nama, metode pengambilan/pengiriman, dan catatan.
 7. Kirim ringkasan melalui WhatsApp.
-8. Admin memeriksa stok, harga akhir, ongkir, dan pembayaran secara manual.
+8. Admin memeriksa stok, harga akhir, dan ongkir, lalu menyepakati metode pembayaran dengan pelanggan (misalnya transfer, QRIS, e-wallet, atau tunai sesuai kebijakan bisnis).
 
-WhatsApp checkout adalah pengiriman permintaan, bukan bukti pesanan diterima/dibayar atau order otomatis ke aplikasi brand.
+WhatsApp checkout adalah pengiriman permintaan, bukan bukti pesanan diterima/dibayar atau order otomatis ke aplikasi brand. Pembayaran disepakati langsung dengan admin di luar website; tidak ada checkout pembayaran online atau payment gateway.
 
 ## Harga, voucher, dan provider
 
@@ -119,9 +119,9 @@ JasDor adalah **frontend starter/prototype yang dapat dikustomisasi**, bukan sis
 - [ ] Pisahkan seluruh konfigurasi bisnis dari komponen UI.
 - [ ] Tambahkan backend API, database, dan autentikasi admin.
 - [ ] Tambahkan dashboard pengelolaan outlet, katalog, stok, dan pesanan.
-- [ ] Integrasikan payment gateway dengan verifikasi server-side.
 - [ ] Integrasikan supplier melalui API resmi jika akses tersedia.
 - [x] Tambahkan test otomatis untuk pricing domain.
+- [x] Tambahkan test unit untuk pembentukan tautan WhatsApp dan validasi nomor admin.
 - [ ] Tambahkan test interaksi UI untuk keranjang, checkout, dan outlet.
 - [ ] Tambahkan screenshot demo yang tervalidasi.
 
