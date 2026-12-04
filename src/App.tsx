@@ -58,9 +58,16 @@ export default function App(){
   useEffect(()=>{localStorage.setItem('jasdor-cart',JSON.stringify(cart))},[cart])
   useEffect(()=>{localStorage.setItem('jasdor-theme',darkMode?'dark':'light')},[darkMode])
   useEffect(()=>{const timer=window.setTimeout(()=>setShowIntro(false),2000);return()=>window.clearTimeout(timer)},[])
+  // Location permission is requested only after the visitor taps the location button.
+  // This avoids triggering a browser permission prompt immediately on page load.
   useEffect(()=>{
-    if(!navigator.geolocation){setGps('unsupported');setGpsMessage('Browser tidak mendukung GPS. Pilih outlet secara manual.');return}
-    navigator.geolocation.getCurrentPosition(p=>{setCoords({lat:p.coords.latitude,lng:p.coords.longitude});const nearest=OUTLETS.filter(o=>o.lat!==undefined&&o.lng!==undefined).map(o=>({...o,km:distance(p.coords.latitude,p.coords.longitude,o.lat!,o.lng!)})).sort((a,b)=>a.km-b.km)[0];if(nearest){setRegion(nearest.region);setBrand(nearest.brand)}setGps('active');setGpsMessage('GPS aktif — katalog diarahkan ke outlet terdekat yang terdaftar di JasDor.')},e=>{setGps('denied');setGpsMessage(e.code===1?'Izin lokasi belum diberikan. Kamu tetap bisa memilih outlet manual.':'Lokasi belum bisa dideteksi. Pilih outlet secara manual.')},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})
+    if(!navigator.geolocation){
+      setGps('unsupported')
+      setGpsMessage('Browser tidak mendukung GPS. Kamu tetap bisa memilih outlet secara manual.')
+      return
+    }
+    setGps('denied')
+    setGpsMessage('Pilih “Refresh lokasi” jika ingin menampilkan outlet terdekat, atau pilih wilayah secara manual.')
   },[])
   const notify=(s:string)=>{setToast(s);setTimeout(()=>setToast(''),2600)}
   const outlets=useMemo(()=>OUTLETS.filter(o=>o.brand===brand&&o.region===region&&(`${o.name} ${o.address}`.toLowerCase().includes(outletQuery.toLowerCase()))).map(o=>({...o,km:coords&&o.lat!==undefined&&o.lng!==undefined?distance(coords.lat,coords.lng,o.lat,o.lng):null})).sort((a,b)=>a.km===null?0:b.km===null?0:a.km-b.km),[brand,region,coords,outletQuery])
@@ -88,13 +95,13 @@ export default function App(){
     window.open('https://wa.me/'+(STORE_CONFIG.whatsappNumber||'')+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')
   }
   const kmText=(km:number|null)=>km===null?'GPS belum aktif':km<1?`${Math.round(km*1000)} m`:`${km.toFixed(1)} km`
-  const outletImageFallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\"><defs><linearGradient id=\"g\" x2=\"1\" y2=\"1\"><stop stop-color=\"#eaf5ff\"/><stop offset=\"1\" stop-color=\"#c5e1fa\"/></linearGradient></defs><rect width=\"640\" height=\"300\" fill=\"url(#g)\"/><path d=\"M-20 60L660 245M-20 250L660 65M140 -20L310 320M500 -20L350 320\" stroke=\"#fff\" stroke-width=\"22\"/><circle cx=\"320\" cy=\"145\" r=\"34\" fill=\"#1769c9\" stroke=\"#fff\" stroke-width=\"9\"/><path d=\"M320 205q-42-50-42-72a42 42 0 1 1 84 0q0 22-42 72\" fill=\"#1769c9\"/><text x=\"320\" y=\"278\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"18\" font-weight=\"700\" fill=\"#35658f\">LOKASI OUTLET AURAASTORE</text></svg>")
+  const outletImageFallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\"><defs><linearGradient id=\"g\" x2=\"1\" y2=\"1\"><stop stop-color=\"#eaf5ff\"/><stop offset=\"1\" stop-color=\"#c5e1fa\"/></linearGradient></defs><rect width=\"640\" height=\"300\" fill=\"url(#g)\"/><path d=\"M-20 60L660 245M-20 250L660 65M140 -20L310 320M500 -20L350 320\" stroke=\"#fff\" stroke-width=\"22\"/><circle cx=\"320\" cy=\"145\" r=\"34\" fill=\"#1769c9\" stroke=\"#fff\" stroke-width=\"9\"/><path d=\"M320 205q-42-50-42-72a42 42 0 1 1 84 0q0 22-42 72\" fill=\"#1769c9\"/><text x=\"320\" y=\"278\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"18\" font-weight=\"700\" fill=\"#35658f\">LOKASI OUTLET JASDOR</text></svg>")
   return <div className={`app-shell ${darkMode?'dark-mode':''}`}>
     {showIntro&&<div className="intro-screen"><div className="sky-scene" aria-hidden="true"><span className="sky-sun"/><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-cloud cloud-three"/><span className="sky-horizon"/></div><div className="intro-logo"><JasDorMark/></div><b>JasDor<span>Store</span></b><small>JASA ORDER • YOUR WAY</small><div className="intro-loader"><i/></div></div>}
     <header className="topbar"><button className="brand-lockup" onClick={()=>setTab('home')}><span className="brand-icon"><JasDorMark/></span><span><b>JasDor<span>Store</span></b><small>ORDER • PICKUP • DELIVERY</small></span></button><div className="topbar-actions"><button className="theme-toggle" aria-label="Ganti tema" onClick={()=>setDarkMode(v=>!v)}>{darkMode?<Sun size={17}/>:<Moon size={17}/>}</button><button className="location-pill" onClick={()=>setTab('outlets')}><MapPin size={15}/><span>{selected?.name||'Pilih outlet'}</span><ChevronRight size={14}/></button></div></header>
     <main className="main">
       {tab==='home'&&<><section className="service-switch"><button className="service-tile active" onClick={()=>setTab('home')}><span>☕</span><b>Pesan Minuman / Makanan</b><small>Kopi Kenangan • Fore Coffee • TOMORO</small></button><button className="service-tile" onClick={()=>setTab('cinema')}><span>🎟</span><b>Tiket Bioskop</b><small>XXI • CGV • Cinepolis</small></button></section><section className="hero">
-        <div className="hero-top"><span className="eyebrow"><span className="live-dot"/> AURAASTORE • ORDER CONCIERGE</span><span className="hero-spark"><JasDorMark/></span></div>
+        <div className="hero-top"><span className="eyebrow"><span className="live-dot"/> JASDOR • ORDER CONCIERGE</span><span className="hero-spark"><JasDorMark/></span></div>
         <h1>Selamat datang di<br/><em>JasDor!</em></h1><h2 className="hero-question">Hari ini mau pesan apa?</h2><p>Pilih brand dan outlet terlebih dahulu. Setelah itu, pilih minuman atau makanan favoritmu.</p>
         <div className="hero-bottom"><div className="hero-mini"><span className="mini-mark"><JasDorMark/></span><div><b>Template JasDor</b><small>Pesan praktis, admin siap membantu</small></div></div><div className="hero-art"><div className="aura-orb"><JasDorMark/></div><span className="bubble b1">✦</span><span className="bubble b2">✧</span></div></div>
       </section>
