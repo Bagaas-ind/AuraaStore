@@ -1,6 +1,6 @@
 # JasDor Template
 
-[![CI](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/ci.yml/badge.svg)](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/ci.yml/badge.svg)](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/ci.yml) [![Browser Smoke](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/browser-smoke.yml/badge.svg)](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/browser-smoke.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Open-source starter kit untuk website jasa order, katalog lokal, dan pemesanan berbasis outlet di Indonesia.**
 
@@ -109,7 +109,7 @@ docs/                    # Panduan teknis
 
 ## Release status
 
-This repository is a reusable frontend starter, not a turnkey production ordering platform. The CI workflow checks TypeScript and the production Vite build on Node.js 20 and 22. Before a customized deployment, follow [the release checklist](docs/RELEASE-CHECKLIST.md). Manual browser/device acceptance testing is still required for each business configuration.
+This repository is a reusable frontend starter, not a turnkey production ordering platform. CI checks unit tests, TypeScript, and the production Vite build on Node.js 20 and 22. A Playwright browser workflow also checks outlet selection, menu customization, cart persistence after reload, delivery validation, WhatsApp destination validation, empty outlet search, cinema form, and dark mode. It captures mobile light/dark and desktop screenshots. [Open the latest successful browser run and download its screenshot artifact](https://github.com/Bagaas-ind/Jasdor-Template/actions/runs/47398034962). Before a customized deployment, follow [the release checklist](docs/RELEASE-CHECKLIST.md); real-device GPS and the business's actual WhatsApp destination still need to be tested after configuration.
 
 ## Status & roadmap
 
@@ -122,8 +122,8 @@ JasDor adalah **frontend starter/prototype yang dapat dikustomisasi**, bukan sis
 - [ ] Integrasikan supplier melalui API resmi jika akses tersedia.
 - [x] Tambahkan test otomatis untuk pricing domain.
 - [x] Tambahkan test unit untuk pembentukan tautan WhatsApp dan validasi nomor admin.
-- [ ] Tambahkan test interaksi UI untuk keranjang, checkout, dan outlet.
-- [ ] Jalankan browser smoke test dan tinjau screenshot hasil CI.
+- [x] Tambahkan browser smoke test untuk outlet, menu, keranjang, checkout, dan validasi WhatsApp.
+- [x] Hasilkan dan tinjau screenshot mobile light/dark serta desktop melalui CI artifact.
 
 Roadmap bukan klaim fitur sudah tersedia. Issue dan PR dipersilakan; baca [CONTRIBUTING.md](CONTRIBUTING.md).
 
