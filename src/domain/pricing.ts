@@ -81,7 +81,8 @@ export function calculatePriceQuote(input: ProductPriceInput, fallbackSellingPri
     : Number((profit / sellingPrice * 100).toFixed(2))
   const now = Date.now()
   const expiresAt = input.expiresAt ?? null
-  const isExpired = expiresAt ? new Date(expiresAt).getTime() <= now : false
+  const expiryTimestamp = expiresAt ? Date.parse(expiresAt) : null
+  const isExpired = expiresAt ? expiryTimestamp === null || !Number.isFinite(expiryTimestamp) || expiryTimestamp <= now : false
 
   return {
     outletId: input.outletId,
