@@ -624,3 +624,106 @@ body{background:linear-gradient(180deg,#e9f5ff 0%,#f5faff 44%,#e8f3fb 100%)}
 @media(prefers-reduced-motion:reduce){.sky-cloud,.intro-logo,.intro-loader i{animation:none!important}}
 
 .outlet-photo-label{position:absolute;z-index:3;left:10px;bottom:9px;padding:5px 8px;border-radius:7px;background:#09233cc9;color:#eff9ff;font-size:7px;font-weight:800;letter-spacing:.65px;pointer-events:none}
+
+
+/* JasDor UI polish — consistent sea-blue identity and accessible ordering flow */
+:root{
+  color-scheme:light;
+  --jd-blue:#1677b8;
+  --jd-blue-deep:#105b91;
+  --jd-sky:#eaf6ff;
+  --jd-line:#dcecf7;
+  --jd-ink:#173b57;
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#eaf5fc 0%,#f7fbff 48%,#eaf4fb 100%)}
+.app-shell{max-width:480px;background:#f8fbff;color:var(--jd-ink)}
+.topbar{backdrop-filter:blur(16px);box-shadow:0 4px 18px #174e7510}
+.brand-lockup{min-width:0}
+.theme-toggle{width:36px;height:36px;border:1px solid #d6e8f5;border-radius:12px;display:grid;place-items:center}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.location-pill{max-width:160px;min-height:36px}
+.main{padding:16px 16px 28px}
+.service-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.service-tile{min-width:0;border:1px solid #dcebf6;background:#fff;color:#315a76;border-radius:16px;padding:12px 10px;text-align:left;display:flex;flex-direction:column;gap:5px;box-shadow:0 5px 16px #174e7509}
+.service-tile>span{font-size:21px}
+.service-tile b{font-size:11px;line-height:1.3}
+.service-tile small{font-size:8px;line-height:1.4;color:#7794aa}
+.service-tile.active{border-color:#6db5df;background:linear-gradient(145deg,#eff8ff,#fff);box-shadow:0 0 0 2px #6db5df24}
+.hero{border-radius:24px;min-height:225px}
+.hero h1{line-height:1.14}
+.hero-question{font:800 15px 'Plus Jakarta Sans';margin:0 0 8px;position:relative;z-index:1}
+.section{margin-top:25px}
+.section-heading h2{line-height:1.25}
+.brand-card,.outlet-card,.menu-card,.checkout-card,.cart-lines{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.brand-card:active,.outlet-card:active,.menu-card:active{transform:scale(.99)}
+.brand-photo{background-size:cover;background-position:center}
+.gps-banner{align-items:center;min-height:68px}
+.gps-banner small{line-height:1.5}
+.region-pills button,.category-row button,.brand-toggle button{font-size:10px;min-height:35px}
+.outlet-card{border-radius:18px}
+.outlet-image{height:150px}
+.outlet-title h3{font-size:13px;line-height:1.35}
+.outlet-title p{font-size:10px}
+.outlet-meta{gap:8px;flex-wrap:wrap}
+.select-outlet{min-height:40px;border-radius:12px}
+.searchbox{min-height:46px}
+.searchbox input{font-size:12px}
+.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.menu-card{border-radius:17px}
+.menu-photo{height:clamp(132px,36vw,170px)}
+.menu-info{padding:10px}
+.menu-info h3{font-size:11px;min-height:30px}
+.menu-info p{display:block;font-size:9px;min-height:34px}
+.menu-bottom b{font-size:11px}
+.menu-bottom button{width:32px;height:32px}
+.menu-price-note{font-size:10px;line-height:1.55}
+.selected-outlet-banner{padding:13px}
+.bottom-promo{border-radius:20px}
+.bottom-nav{height:72px}
+.bottom-nav button{gap:5px}
+.bottom-nav small{font-size:9px}
+.primary-btn{min-height:46px;font-size:12px}
+.checkout-card input,.checkout-card select,.checkout-card textarea{font-size:12px;min-height:42px}
+.footer{padding-bottom:24px}
+.intro-screen{z-index:100;position:fixed;inset:0;min-height:100dvh;display:flex;align-items:center;justify-content:center}
+.intro-screen>b{font:800 29px 'Plus Jakarta Sans';letter-spacing:-1px}
+.intro-screen>small{letter-spacing:2px}
+.intro-loader{width:116px;height:4px;border-radius:99px;overflow:hidden}
+.intro-loader i{display:block;height:100%;border-radius:99px;animation:introProgress 1.8s ease-in-out forwards}
+@keyframes introProgress{from{width:0}to{width:100%}}
+@media(min-width:700px){
+  .app-shell{max-width:480px}
+  .menu-photo{height:160px}
+}
+@media(max-width:380px){
+  .main{padding-left:12px;padding-right:12px}
+  .menu-grid{gap:8px}
+  .menu-photo{height:126px}
+  .menu-info p{font-size:8px}
+}
+/* Dark theme: keep every major surface and control readable */
+.dark-mode{background:#071629;color:#e5f3ff}
+.dark-mode .topbar,.dark-mode .bottom-nav{background:#0b1d35f5;border-color:#203d59}
+.dark-mode .app-shell{background:#071629;color:#e5f3ff}
+.dark-mode .theme-toggle{background:#102b49;border-color:#294a69;color:#ccecff}
+.dark-mode .service-tile{background:#102641;border-color:#29465f;color:#e5f3ff}
+.dark-mode .service-tile small{color:#a8c5d9}
+.dark-mode .service-tile.active{background:linear-gradient(145deg,#12395b,#102641);border-color:#55a9d9;box-shadow:0 0 0 2px #55a9d922}
+.dark-mode .hero{background:linear-gradient(130deg,#0a2d50,#10436a 58%,#17638a);border-color:#245577}
+.dark-mode .section-heading h2,.dark-mode .page-title h1,.dark-mode .brand-lockup,.dark-mode .brand-lockup b{color:#e8f5ff}
+.dark-mode .brand-card,.dark-mode .outlet-card,.dark-mode .menu-card,.dark-mode .checkout-card,.dark-mode .cart-lines,.dark-mode .empty-state{background:#102641;border-color:#24435f}
+.dark-mode .outlet-body,.dark-mode .menu-info{background:#102641}
+.dark-mode .outlet-title h3,.dark-mode .menu-info h3,.dark-mode .menu-bottom b{color:#e6f4ff}
+.dark-mode .menu-info p,.dark-mode .outlet-title p,.dark-mode .outlet-meta span{color:#a8c4d8}
+.dark-mode .searchbox{background:#102641;border-color:#29465f;color:#a8c9df}
+.dark-mode .searchbox input{background:transparent;color:#e5f3ff}
+.dark-mode .gps-banner,.dark-mode .selected-outlet-banner,.dark-mode .menu-price-note,.dark-mode .soft-notice{background:#102d4b;border-color:#244b6c;color:#c6e4f5}
+.dark-mode .bottom-promo{background:linear-gradient(120deg,#102b48,#123653);border-color:#284a67}
+.dark-mode .bottom-promo h2{color:#e5f5ff}
+.dark-mode .footer,.dark-mode .footer-brand{color:#a9c7dd}
+.dark-mode .checkout-card label,.dark-mode .custom-modal label{color:#b7d1e4}
+.dark-mode .checkout-card input,.dark-mode .checkout-card select,.dark-mode .checkout-card textarea,.dark-mode .custom-modal input{background:#0b1d35;border-color:#29465f;color:#e5f3ff}
+.dark-mode .outlet-detail-sheet,.dark-mode .sheet-actions{background:#0b1d35}
+.dark-mode .sheet-info p{color:#c0d7e8}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand-card,.outlet-card,.menu-card{transition:none}}
