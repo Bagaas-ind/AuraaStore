@@ -11,7 +11,7 @@ JasDor menyediakan contoh alur pelanggan dari memilih layanan dan outlet, menjel
 | Area | Kemampuan |
 |---|---|
 | UI | Mobile-first, responsif, tema terang/gelap, intro loader |
-| Outlet | Filter wilayah, pencarian, detail, peta, Google Maps |
+| Outlet | Filter wilayah dinamis dari data outlet, pencarian, detail, peta, Google Maps |
 | Lokasi | GPS setelah tindakan pengguna dan hitung jarak jika koordinat tersedia |
 | Katalog | Kategori, pencarian, gambar, favorit, variasi produk |
 | Keranjang | Tambah/kurangi item, LocalStorage |
@@ -46,13 +46,17 @@ Build production: `npm run build`; preview: `npm run preview`.
 4. **Alur UI:** edit `src/App.tsx`.
 5. **Tampilan:** edit `src/style.css`.
 
-Panduan lengkap: [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md).
+Panduan lengkap: [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md) · [Workflow operasional](docs/WORKFLOW.md) · [Data outlet Indonesia](docs/INDONESIA-OUTLET-DATA.md).
+
+## Mode data outlet tanpa API resmi
+
+JasDor tetap dapat dipakai tanpa API brand. Tambahkan outlet yang sudah kamu verifikasi sendiri ke `src/data/outlets.ts`; filter wilayah akan mengikuti seluruh nama wilayah yang ada di dataset, jadi tidak terkunci ke Tangerang. Data nasional tidak otomatis tersedia: jangan menganggap outlet yang belum dimasukkan sebagai outlet aktif. Simpan sumber dan tanggal verifikasi pada `note`, dan minta admin mengecek jam buka, harga, serta ketersediaan sebelum menerima pembayaran.
 
 ## Alur pelanggan saat ini
 
 1. Pilih layanan/brand.
-2. Pilih wilayah atau gunakan GPS.
-3. Pilih outlet dari data statis.
+2. Pilih wilayah yang tersedia pada dataset atau gunakan GPS untuk mengurutkan outlet berkoordinat terdekat.
+3. Pilih outlet dari dataset lokal yang dikurasi manual (bukan direktori nasional live).
 4. Pilih produk dan variasi.
 5. Tambahkan produk ke keranjang.
 6. Isi nama, metode pengambilan/pengiriman, dan catatan.
