@@ -11,7 +11,7 @@ JasDor menyediakan contoh alur pelanggan dari memilih layanan dan outlet, menjel
 | Area | Kemampuan |
 |---|---|
 | UI | Mobile-first, responsif, tema terang/gelap, intro loader |
-| Outlet | Filter wilayah dinamis dari data outlet, pencarian, detail, peta, Google Maps |
+| Brand & outlet | Brand otomatis dibaca dari data katalog/outlet; filter wilayah dinamis, pencarian, detail, peta, Google Maps |
 | Lokasi | GPS setelah tindakan pengguna dan hitung jarak jika koordinat tersedia |
 | Katalog | Kategori, pencarian, gambar, favorit, variasi produk |
 | Keranjang | Tambah/kurangi item, LocalStorage |
@@ -27,21 +27,21 @@ React 18 · TypeScript · Vite 6 · Lucide React · CSS · Geolocation API · Lo
 
 ## Mulai cepat
 
-Persyaratan: Node.js LTS dan npm.
+Persyaratan: Node.js 20 atau 22 dan npm. CI repository menjalankan typecheck/build pada kedua versi tersebut.
 
 ```bash
 git clone https://github.com/Bagaas-ind/Jasdor-Template.git
 cd Jasdor-Template
-npm install
+npm ci
 npm run dev
 ```
 
-Build production: `npm run build`; preview: `npm run preview`.
+Build production: `npm run build`; preview: `npm run preview`. Gunakan `npm ci` agar instalasi mengikuti lockfile.
 
 ## Kustomisasi bisnis
 
 1. **Identitas & WhatsApp:** edit `src/data/config.ts`. Ganti nomor admin ke format internasional tanpa tanda plus. Jangan commit nomor pribadi jika repository akan dipakai publik.
-2. **Wilayah & outlet:** edit `src/data/outlets.ts`. Verifikasi nama, alamat, koordinat, jam buka, map query, dan gambar.
+2. **Wilayah, brand & outlet:** edit `src/data/outlets.ts`. Tambahkan nama brand, region, nama outlet, alamat, jam buka/tutup, map query, dan gambar. Tambahkan produk brand yang sama di `src/data/menus.ts`. Brand baru akan muncul otomatis jika sudah ada di salah satu dataset. Pastikan ada outlet dan menu yang cocok agar katalog dapat dipakai.
 3. **Katalog & harga:** edit `src/data/menus.ts`. Ganti nama, kategori, deskripsi, harga, sumber, dan gambar.
 4. **Alur UI:** edit `src/App.tsx`.
 5. **Tampilan:** edit `src/style.css`.
