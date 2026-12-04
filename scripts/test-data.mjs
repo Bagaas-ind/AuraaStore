@@ -24,10 +24,14 @@ assert.ok(APP_OPTIONS.pickupMethods.length >= 2, 'at least pickup and delivery m
 assert.ok(APP_OPTIONS.cinemaNetworks.length >= 1, 'at least one cinema network is expected')
 
 const outletIds = new Set()
+const outletNames = new Set()
 for (const outlet of OUTLETS) {
   assert.ok(outlet.id && outlet.id.trim(), 'outlet id must not be empty')
   assert.ok(!outletIds.has(outlet.id), 'duplicate outlet id: ' + outlet.id)
   outletIds.add(outlet.id)
+  const outletNameKey = [outlet.brand, outlet.region, outlet.name].join('|').toLocaleLowerCase('id')
+  assert.ok(!outletNames.has(outletNameKey), 'duplicate brand/region/outlet name: ' + outlet.name)
+  outletNames.add(outletNameKey)
   for (const key of ['brand', 'region', 'name', 'address', 'open', 'close', 'mapQuery', 'image']) assert.ok(String(outlet[key] || '').trim(), outlet.id + ': missing ' + key)
   assert.match(outlet.open, /^([01]\d|2[0-3]):[0-5]\d$/, outlet.id + ': invalid opening time')
   assert.match(outlet.close, /^([01]\d|2[0-3]):[0-5]\d$/, outlet.id + ': invalid closing time')
