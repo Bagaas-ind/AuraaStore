@@ -1,5 +1,7 @@
 # JasDor Template
 
+[![CI](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/ci.yml/badge.svg)](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Open-source starter kit untuk website jasa order, katalog lokal, dan pemesanan berbasis outlet di Indonesia.**
 
 JasDor menyediakan contoh alur pelanggan dari memilih layanan dan outlet, menjelajahi katalog, menyesuaikan produk, hingga mengirim permintaan pesanan melalui WhatsApp. Gunakan sebagai fondasi, lalu ganti identitas, data, katalog, dan aturan bisnis sesuai kebutuhan.
@@ -103,6 +105,10 @@ src/App.tsx              # UI dan alur
 src/style.css            # Styling
 docs/                    # Panduan teknis
 ```
+
+## Release status
+
+This repository is a reusable frontend starter, not a turnkey production ordering platform. The CI workflow checks TypeScript and the production Vite build on Node.js 20 and 22. Before a customized deployment, follow [the release checklist](docs/RELEASE-CHECKLIST.md). Manual browser/device acceptance testing is still required for each business configuration.
 
 ## Status & roadmap
 
