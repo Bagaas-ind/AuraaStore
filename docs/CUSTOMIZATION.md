@@ -34,7 +34,7 @@ Setiap outlet memerlukan ID unik, brand, region, nama, alamat, jam buka/tutup, m
 Harga disimpan sebagai angka rupiah di `src/data/menus.ts`. Verifikasi harga, varian, dan ketersediaan untuk outlet terkait. Harga dapat berubah antar-outlet, promosi, ukuran, dan waktu.
 
 ## WhatsApp checkout
-Website menyusun pesan dari keranjang dan membuka WhatsApp Click to Chat. Admin masih perlu memeriksa stok, total akhir, dan pembayaran. Website tidak mengetahui apakah pesan dibaca atau order diproses.
+Website menyusun pesan dari keranjang dan membuka WhatsApp Click to Chat. Admin memeriksa stok, harga akhir, dan ongkir, lalu mengirim instruksi pembayaran melalui chat. Pelanggan dapat membayar dengan metode yang disepakati langsung dengan admin (transfer bank, QRIS, e-wallet, atau tunai jika tersedia). Website tidak memproses pembayaran dan tidak mengetahui apakah pesan dibaca atau order diproses.
 
 ## Keamanan
-Jangan menaruh API key, token provider, secret payment gateway, atau kredensial admin di frontend. Integrasi produksi memerlukan backend, validasi server-side, autentikasi, dan penyimpanan secret di environment server.
+Jangan menaruh API key, token provider, atau kredensial admin di frontend. Jika kelak menambah akun, database, atau sinkronisasi supplier, gunakan backend, validasi server-side, autentikasi, dan penyimpanan secret di environment server. Pembayaran manual via WhatsApp tidak memerlukan payment gateway.
