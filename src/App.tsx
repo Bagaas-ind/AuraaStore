@@ -17,14 +17,15 @@ const distance = (a:number,b:number,c:number,d:number) => {
   return 2*r*Math.asin(Math.sqrt(x))
 }
 const defaultPrefs = {size:'Regular',temperature:'Ice',sugar:'Normal',ice:'Normal',note:''}
+const readSavedOutlet = ():Outlet|null => { try { const id=localStorage.getItem(APP_OPTIONS.selectedOutletStorageKey); return id?OUTLETS.find(outlet=>outlet.id===id)??null:null } catch { return null } }
 
 export default function App(){
   const [tab,setTab]=useState<Tab>('home')
   const [darkMode,setDarkMode]=useState(()=>localStorage.getItem(APP_OPTIONS.themeStorageKey)==='dark')
   const [showIntro,setShowIntro]=useState(true)
-  const [brand,setBrand]=useState<Brand>(BRANDS[0] ?? 'Demo Brand')
-  const [region,setRegion]=useState<RegionFilter>('Semua wilayah')
-  const [selected,setSelected]=useState<Outlet|null>(null)
+  const [brand,setBrand]=useState<Brand>(()=>readSavedOutlet()?.brand ?? BRANDS[0] ?? 'Demo Brand')
+  const [region,setRegion]=useState<RegionFilter>(()=>readSavedOutlet()?.region ?? 'Semua wilayah')
+  const [selected,setSelected]=useState<Outlet|null>(()=>readSavedOutlet())
   const [detailOutlet,setDetailOutlet]=useState<Outlet|null>(null)
   const [coords,setCoords]=useState<{lat:number;lng:number}|null>(null)
   const [gps,setGps]=useState<'loading'|'active'|'denied'|'unsupported'>('loading')
@@ -53,6 +54,7 @@ export default function App(){
   const [cinemaNote,setCinemaNote]=useState('')
   useEffect(()=>{localStorage.setItem(APP_OPTIONS.cartStorageKey,JSON.stringify(cart))},[cart])
   useEffect(()=>{localStorage.setItem(APP_OPTIONS.themeStorageKey,darkMode?'dark':'light')},[darkMode])
+  useEffect(()=>{if(selected)localStorage.setItem(APP_OPTIONS.selectedOutletStorageKey,selected.id);else localStorage.removeItem(APP_OPTIONS.selectedOutletStorageKey)},[selected])
   useEffect(()=>{const timer=window.setTimeout(()=>setShowIntro(false),APP_OPTIONS.introDurationMs);return()=>window.clearTimeout(timer)},[])
   // Location permission is requested only after the visitor taps the location button.
   // This avoids triggering a browser permission prompt immediately on page load.
