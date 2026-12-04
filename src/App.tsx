@@ -87,7 +87,7 @@ export default function App(){
   }
   const cinemaCheckout=()=>{
     if(!cinemaCustomer.trim()||!cinemaCity.trim()||!cinemaFilm.trim()||!cinemaDate||!cinemaTime||!cinemaSeats.trim()){notify('Lengkapi nama, film, tanggal, jadwal, dan kursi');return}
-    if(!STORE_CONFIG.whatsappNumber.trim()){notify('Nomor WhatsApp Admin belum dikonfigurasi. Hubungi Admin JasDor.');return}
+    const whatsappUrl=buildWhatsAppUrl(STORE_CONFIG.whatsappNumber, '');if(!whatsappUrl){notify('Atur nomor WhatsApp Admin yang valid (format internasional, contoh 62812xxxx).');return}
     const message=['Halo Admin '+STORE_CONFIG.businessName+', saya ingin order tiket bioskop.','Nama: '+cinemaCustomer,'Jaringan: '+cinemaNetwork,'Kota/Mall: '+cinemaCity,'Bioskop: '+(cinemaName||'-'),'Film: '+cinemaFilm,'Tanggal: '+cinemaDate,'Jadwal: '+cinemaTime,'Kursi: '+cinemaSeats,'Jumlah tiket: '+cinemaQty,'Catatan: '+(cinemaNote||'-'),'','Mohon cek jadwal, kursi, promo, dan total harga final sebelum pembayaran.'].join('\n')
     window.open(buildWhatsAppUrl(STORE_CONFIG.whatsappNumber, message)!, '_blank', 'noopener,noreferrer')
   }
