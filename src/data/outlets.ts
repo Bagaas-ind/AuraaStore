@@ -1,5 +1,5 @@
 export type Region = string
-export type Brand = 'Kopi Kenangan' | 'Fore Coffee' | 'Tomoro Coffee'
+export type Brand = string
 export type Outlet = {
   id: string; brand: Brand; region: Region; name: string; address: string;
   open: string; close: string; lat?: number; lng?: number; mapQuery: string;
