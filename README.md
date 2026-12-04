@@ -38,7 +38,7 @@ npm ci
 npm run dev
 ```
 
-Build production: `npm run build`; preview: `npm run preview`. Gunakan `npm ci` agar instalasi mengikuti lockfile.
+Jalankan pemeriksaan pricing: `npm test`. Build production: `npm run build`; preview: `npm run preview`. Gunakan `npm ci` agar instalasi mengikuti lockfile.
 
 ## Kustomisasi bisnis
 
