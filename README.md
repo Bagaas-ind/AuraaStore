@@ -13,7 +13,7 @@ JasDor menyediakan contoh alur pelanggan dari memilih layanan dan outlet, menjel
 | Area | Kemampuan |
 |---|---|
 | UI | Mobile-first, responsif, tema terang/gelap, intro loader |
-| Brand & outlet | Brand otomatis dibaca dari data katalog/outlet; filter wilayah dinamis, pencarian, detail, peta, Google Maps |
+| Brand & outlet | Brand dengan outlet terdaftar dibaca otomatis dari dataset outlet; filter wilayah dinamis, pencarian, detail, peta, Google Maps |
 | Lokasi | GPS setelah tindakan pengguna dan hitung jarak jika koordinat tersedia |
 | Katalog | Kategori, pencarian, gambar, favorit, variasi produk |
 | Keranjang | Tambah/kurangi item, LocalStorage |
@@ -43,7 +43,7 @@ Jalankan seluruh unit test pricing, WhatsApp, dan integritas data: `npm test`. B
 ## Kustomisasi bisnis
 
 1. **Identitas & WhatsApp:** edit `src/data/config.ts`. Ganti nomor admin ke format internasional tanpa tanda plus. Jangan commit nomor pribadi jika repository akan dipakai publik.
-2. **Wilayah, brand & outlet:** edit `src/data/outlets.ts`. Tambahkan nama brand, region, nama outlet, alamat, jam buka/tutup, map query, dan gambar. Tambahkan produk brand yang sama di `src/data/menus.ts`. Brand baru akan muncul otomatis jika sudah ada di salah satu dataset. Pastikan ada outlet dan menu yang cocok agar katalog dapat dipakai.
+2. **Wilayah, brand & outlet:** edit `src/data/outlets.ts`. Tambahkan nama brand, region, nama outlet, alamat, jam buka/tutup, map query, dan gambar. Tambahkan produk brand yang sama di `src/data/menus.ts`. Brand baru akan muncul otomatis setelah minimal satu outlet ditambahkan. Pastikan ada outlet dan menu yang cocok agar katalog dapat dipakai.
 3. **Katalog & harga:** edit `src/data/menus.ts`. Ganti nama, kategori, deskripsi, harga, sumber, dan gambar.
 4. **Alur UI:** edit `src/App.tsx`.
 5. **Tampilan:** edit `src/style.css`.
