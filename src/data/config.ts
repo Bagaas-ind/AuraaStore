@@ -11,6 +11,7 @@ export const APP_OPTIONS = {
   pickupMethods: ['Ambil sendiri di kasir', 'Dikirim ojol'],
   cinemaNetworks: ['Cinema XXI', 'CGV', 'Cinepolis'],
   cartStorageKey: 'jasdor-cart',
+  selectedOutletStorageKey: 'jasdor-selected-outlet',
   themeStorageKey: 'jasdor-theme',
   introDurationMs: 2000,
 } as const
