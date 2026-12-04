@@ -1,8 +1,16 @@
 export const STORE_CONFIG = {
   businessName: 'JasDor Demo',
-  whatsappNumber: '', // Isi nomor WhatsApp admin format internasional, contoh 62812xxxxxxxx.
+  whatsappNumber: '', // Nomor admin format internasional tanpa +, contoh 62812xxxxxxxx.
   whatsappChannelUrl: '', // Opsional: tautan kanal WhatsApp bisnis.
   minimumOrder: 1,
-  closingBufferMinutes: 30,
-  timezone: 'Asia/Jakarta',
-}
+} as const
+
+/** Pilihan UI yang dapat dikustomisasi tanpa mengedit komponen React. */
+export const APP_OPTIONS = {
+  menuCategories: ['Semua', 'Best Seller', 'Kopi', 'Non-Kopi', 'Makanan'],
+  pickupMethods: ['Ambil sendiri di kasir', 'Dikirim ojol'],
+  cinemaNetworks: ['Cinema XXI', 'CGV', 'Cinepolis'],
+  cartStorageKey: 'jasdor-cart',
+  themeStorageKey: 'jasdor-theme',
+  introDurationMs: 2000,
+} as const
