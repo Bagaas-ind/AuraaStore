@@ -17,7 +17,7 @@ Dokumen ini menjelaskan alur yang benar-benar didukung oleh starter saat ini. Mo
 
 1. Balas pelanggan dan pastikan outlet masih melayani pesanan.
 2. Konfirmasi ulang harga aktual, variasi, stok, jam operasional, dan biaya delivery.
-3. Sampaikan total final dan metode pembayaran yang disepakati.
+3. Sampaikan total final dan metode pembayaran yang disepakati (transfer bank, QRIS, e-wallet, atau tunai sesuai kebijakan usaha).
 4. Tunggu bukti pembayaran jika pembayaran dilakukan di muka. Jangan mengandalkan subtotal demo.
 5. Teruskan pesanan ke outlet/provider melalui kanal resmi yang memang tersedia bagi admin.
 6. Beri kabar kepada pelanggan saat pesanan diterima, diproses, siap diambil, atau selesai.
@@ -53,4 +53,4 @@ Tidak perlu API resmi untuk menjalankan demo/manual workflow ini.
 - [ ] Uji alur pickup dan delivery dari ponsel.
 - [ ] Uji pesan WhatsApp ke nomor admin yang benar.
 - [ ] Siapkan kebijakan privasi, syarat layanan, refund, dan penanganan data pelanggan.
-- [ ] Jangan aktifkan pembayaran online sebelum backend dan verifikasi pembayaran server-side tersedia.
+- [ ] Jangan meminta pelanggan membayar sebelum admin mengonfirmasi ketersediaan, total final, dan instruksi pembayaran.
