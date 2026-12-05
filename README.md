@@ -131,6 +131,28 @@ JasDor adalah **frontend starter/prototype yang dapat dikustomisasi**, bukan sis
 
 Roadmap bukan klaim fitur sudah tersedia. Issue dan PR dipersilakan; baca [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Pertanyaan umum
+
+### Apakah source code JasDor gratis?
+
+Ya. Source code tersedia secara publik di GitHub dan menggunakan lisensi MIT. Baca ketentuan lisensi pada file [LICENSE](LICENSE).
+
+### JasDor dibuat dengan teknologi apa?
+
+JasDor menggunakan React 18, TypeScript, dan Vite 6. Data demo disimpan di file lokal, sedangkan keranjang menggunakan LocalStorage.
+
+### Apakah JasDor bisa dijadikan website pemesanan online?
+
+Bisa dijadikan fondasi frontend. Kamu dapat mengganti brand, wilayah, outlet, katalog, harga, dan nomor WhatsApp. Untuk operasional produksi, siapkan backend, database, keamanan data pelanggan, serta proses admin sendiri.
+
+### Apakah JasDor menyediakan source code backend atau payment gateway?
+
+Belum. Repository ini berisi frontend starter. Pemesanan dikirim sebagai ringkasan melalui WhatsApp dan pembayaran dikonfirmasi secara manual oleh admin. Tidak ada backend produksi, dashboard admin, atau payment gateway bawaan.
+
+### Bagaimana cara menjalankan source code JasDor?
+
+Pasang Node.js 20 atau 22, clone repository, jalankan `npm ci`, lalu `npm run dev`. Panduan lengkap tersedia di bagian Mulai Cepat.
+
 ## Lisensi
 
 Kode dirilis di bawah [MIT License](LICENSE). Nama, logo, gambar, dan merek pihak ketiga tetap milik pemiliknya dan tidak otomatis dilisensikan oleh lisensi kode.
