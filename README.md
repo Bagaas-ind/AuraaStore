@@ -1,12 +1,16 @@
-# JasDor Template
+# JasDor Template — Source Code Website Jasa Order Indonesia
 
 [![CI](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/ci.yml/badge.svg)](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/ci.yml) [![Browser Smoke](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/browser-smoke.yml/badge.svg)](https://github.com/Bagaas-ind/Jasdor-Template/actions/workflows/browser-smoke.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Open-source starter kit untuk website jasa order, katalog lokal, dan pemesanan berbasis outlet di Indonesia.**
+**JasDor adalah source code website jasa order Indonesia berbasis React, TypeScript, dan Vite.** Template open-source ini dapat dikembangkan menjadi website pemesanan online multi-brand dan multi-outlet, katalog produk lokal, serta checkout melalui WhatsApp.
 
-JasDor menyediakan contoh alur pelanggan dari memilih layanan dan outlet, menjelajahi katalog, menyesuaikan produk, hingga mengirim permintaan pesanan melalui WhatsApp. Gunakan sebagai fondasi, lalu ganti identitas, data, katalog, dan aturan bisnis sesuai kebutuhan.
+JasDor menyediakan contoh alur pelanggan dari memilih brand dan outlet, mencari wilayah, menjelajahi katalog, memilih variasi produk, mengelola keranjang, hingga mengirim permintaan pesanan melalui WhatsApp. Developer dapat mengunduh source code, menjalankannya, lalu menyesuaikan identitas, data outlet, katalog, harga, dan aturan bisnis.
 
 > **Demo independen.** Brand, outlet, menu, harga, gambar, dan bioskop dalam repository adalah data contoh. JasDor bukan aplikasi resmi dan tidak berafiliasi dengan brand pihak ketiga. Data contoh tidak dijamin selalu akurat atau tersedia.
+
+## Source code JasDor dan kegunaannya
+
+Jika kamu mencari **source code website jasa order**, **template website pemesanan online**, atau **starter React untuk katalog multi-outlet**, repository ini menyediakan fondasi frontend yang bisa dipelajari dan dikembangkan. Kode tersedia secara publik dengan lisensi MIT. Tidak diperlukan API berbayar untuk menjalankan demo dasar; data brand, outlet, dan produk dikelola dari file lokal.
 
 ## Fitur yang sudah ada
 
